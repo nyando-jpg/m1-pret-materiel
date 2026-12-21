@@ -34,7 +34,7 @@ Une ligne par étape, remplie pendant le travail.
 | :---- | :---- | :---- | :---- | :---- |
 | 21:45 | 1 | trous remplis, 4 équipements ajoutés, page ouverte dans le navigateur | td proposé à la place de nav, validateur W3C en panne (503) | trouver d'autre validateur |
 | 22:05 | 2 | formulaire complété, validation native testée (champ vide, e-mail faux), focus via label | aucune |  |
-|  | 3 |  |  |  |
+| 22:25 | 3 | Bootstrap ajouté (CDN), navbar responsive, tableau rayé + pastilles, formulaire stylé, dates en col-md-6  | lien actif de la navbar non visible au départ | classe active + aria-current="page" sur le lien de la page courante |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
@@ -88,6 +88,15 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** :  l'IA proposait d'ajouter un pattern sur l'e-mail ; rejeté, type="email" suffit pour l'énoncé.
 - **Vérification effectuée** :  documentation MDN de input ; envoi du formulaire et lecture de l'URL / onglet Réseau (F12) : seules les clés name apparaissent.
 - **Apprentissage** : id sert au navigateur, name sert au serveur.
+
+### Échange n° 4
+- **Partie / niveau** : partie 3 / niveau 2
+- **Essai seul avant le prompt** : 15 min avec la doc Bootstrap, navbar faite mais le menu ne se repliait pas sur mobile
+- **Prompt envoyé** : « Ma navbar Bootstrap 5.3 ne se replie pas sur mobile, le bouton ne fait rien. Peux-tu relire mon code et me dire ce qui manque ? »
+- **Réponse retenue** : le script bootstrap.bundle.min.js manquait avant </body>, et data-bs-target doit correspondre à l'id du bloc collapse.
+- **Réponse rejetée ou modifiée** : l'IA proposait navbar-expand-lg ; gardé navbar-expand-md pour être cohérent avec col-md-6 du formulaire.
+- **Vérification effectuée** : F12 mode mobile, clic sur le bouton de repli ; doc Bootstrap « Navbar » et « Badges ».
+- **Apprentissage** : les composants Bootstrap interactifs ont besoin du JavaScript, pas seulement du CSS.
 
 ---
 
