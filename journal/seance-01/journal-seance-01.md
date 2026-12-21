@@ -32,11 +32,11 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
-| 21:45 | 1 | trous remplis, 4 équipements ajoutés, page ouverte dans le navigateur | td proposé à la place de nav, validateur W3C en panne (503) | trouver d'autre validateur |
-| 22:05 | 2 | formulaire complété, validation native testée (champ vide, e-mail faux), focus via label | aucune |  |
-| 22:25 | 3 | Bootstrap ajouté (CDN), navbar responsive, tableau rayé + pastilles, formulaire stylé, dates en col-md-6  | lien actif de la navbar non visible au départ | classe active + aria-current="page" sur le lien de la page courante |
-| 22:45 | 4 | captures 360/768/1280 de liste et formulaire, débordement du tableau corrigé  | tableau qui dépassait à 360 px | div table-responsive autour du tableau |
-|  | 5 |  |  |  |
+| 22:45 | 1 | trous remplis, 4 équipements ajoutés, page ouverte dans le navigateur | td proposé à la place de nav, validateur W3C en panne (503) | trouver d'autre validateur |
+| 23:05 | 2 | formulaire complété, validation native testée (champ vide, e-mail faux), focus via label | aucune |  |
+| 23:25 | 3 | Bootstrap ajouté (CDN), navbar responsive, tableau rayé + pastilles, formulaire stylé, dates en col-md-6  | lien actif de la navbar non visible au départ | classe active + aria-current="page" sur le lien de la page courante |
+| 23:45 | 4 | captures 360/768/1280 de liste et formulaire, débordement du tableau corrigé  | tableau qui dépassait à 360 px | div table-responsive autour du tableau |
+| 24:00 | 5 | page détail construite d'après la maquette (card, badge, list-group), liens Voir et Emprunter reliés | aligner titre et pastille sur la même ligne | d-flex justify-content-between |
 |  | 6 |  |  |  |
 
 ### Questions posées par le TP
