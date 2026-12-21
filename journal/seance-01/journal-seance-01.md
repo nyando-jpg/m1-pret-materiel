@@ -5,10 +5,10 @@
 | **Numéro ETU** | 3204 |
 | **Nom et prénom** | RATOVONJOELY Ny Ando Irintsoa |
 | **Date** | 21/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 3:00 |
 | **Dépôt public** | https://github.com/nyando-jpg/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** |  |
+| **Dernier commit** | 00:30 |
 
 ---
 
@@ -37,7 +37,7 @@ Une ligne par étape, remplie pendant le travail.
 | 23:25 | 3 | Bootstrap ajouté (CDN), navbar responsive, tableau rayé + pastilles, formulaire stylé, dates en col-md-6  | lien actif de la navbar non visible au départ | classe active + aria-current="page" sur le lien de la page courante |
 | 23:45 | 4 | captures 360/768/1280 de liste et formulaire, débordement du tableau corrigé  | tableau qui dépassait à 360 px | div table-responsive autour du tableau |
 | 24:00 | 5 | page détail construite d'après la maquette (card, badge, list-group), liens Voir et Emprunter reliés | aligner titre et pastille sur la même ligne | d-flex justify-content-between |
-|  | 6 |  |  |  |
+| 00:30 | 6 | défi B : couleurs ITU via variables CSS | --bs-primary ne changeait pas la couleur des boutons | redéfinir aussi --bs-btn-bg dans .btn-primary |
 
 ### Questions posées par le TP
 
@@ -111,10 +111,10 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 5\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
-- **Résultat** (captures dans `journal/seance-01/captures/`) :  
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) :  B, charte ITU
+- **Démarche suivie** :  redéfinition de --bs-primary et --bs-success dans :root, puis des variables --bs-btn-* des bouton
+- **Résultat** (captures dans `journal/seance-01/captures/`) :  boutons, liens et pastilles aux couleurs ITU (captures dans captures/)
+- **Limites constatées** : changer --bs-primary ne suffit pas, chaque composant compilé garde sa couleur ; il faudrait recompiler Bootstrap avec Sass pour tout changer proprement
 
 Pour le défi C (Tailwind), complétez la comparaison :
 
@@ -130,44 +130,50 @@ Pour le défi C (Tailwind), complétez la comparaison :
 ## 6\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Quatre balises sémantiques de structure et leur rôle**
+- header : en-tête. nav : menu. main : contenu principal. footer : pied de page.
 
 **2\. Pourquoi associer `label` et champ avec `for` et `id` ?**
+- Cliquer sur le texte met le curseur dans le champ, et les lecteurs d'écran lisent le bon nom.
 
 **3\. Effet de `col-md-6` à 500 px, puis à 900 px**
+- 500 px : pleine largeur (12 colonnes). 900 px : moitié de la largeur.
 
 **4\. Différence entre `container` et `container-fluid`**
+- container : largeur limitée et centrée. container-fluid : toute la largeur de l'écran.
 
 **5\. Priorité entre `style.css` et Bootstrap pour une même propriété**
+- style.css, car il est chargé après Bootstrap (à force égale, la dernière règle gagne).
 
 **6\. Intérêt et coût d'un framework CSS**
+- Intérêt : on va vite, c'est propre et responsive. Coût : fichier lourd, sites qui se ressemblent, des classes à apprendre.
 
 ---
 
 ## 7\. Bilan
 
-- **Une notion maintenant claire** :  
-- **Une notion encore floue** :  
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
-- **Question à poser en début de séance 2** :
+- **Une notion maintenant claire** : la grille Bootstrap (col-md-6) et le seuil md
+- **Une notion encore floue** : les variables CSS de Bootstrap pour les composants
+- **Une ligne de code que je ne saurais pas expliquer** : aucune
+- **Part du travail assistée par l'IA** : 60 %
+- **Question à poser en début de séance 2** : quand faut-il écrire son propre CSS plutôt qu'utiliser une classe Bootstrap ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ✅ | ☐ |
+| Formulaire HTML | ☐ | ☐ | ✅ | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ✅ | ☐ | ☐ |
+| Grille Bootstrap | ☐ | ✅ | ☐ | ☐ |
+| Tests responsive | ☐ | ☐ | ✅ | ☐ |
 
 ---
 
 ## 8\. Liste de contrôle avant rendu
 
-- [ ] Pages validées sans erreur  
-- [ ] Numéro ETU renseigné en tête de journal  
-- [ ] Journal placé dans `journal/seance-01/` du dépôt public  
-- [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`  
-- [ ] Sources placées dans `seance-01/`, commits poussés  
-- [ ] Tag `seance-01` créé et poussé
+- [✅] Pages validées sans erreur  
+- [✅] Numéro ETU renseigné en tête de journal  
+- [✅] Journal placé dans `journal/seance-01/` du dépôt public  
+- [✅] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`  
+- [✅] Sources placées dans `seance-01/`, commits poussés  
+- [✅] Tag `seance-01` créé et poussé
