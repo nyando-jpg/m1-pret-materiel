@@ -33,7 +33,7 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
 | 21:45 | 1 | trous remplis, 4 équipements ajoutés, page ouverte dans le navigateur | td proposé à la place de nav, validateur W3C en panne (503) | trouver d'autre validateur |
-|  | 2 |  |  |  |
+| 22:05 | 2 | formulaire complété, validation native testée (champ vide, e-mail faux), focus via label | aucune |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
@@ -47,7 +47,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : id identifie l'élément dans la page (lien avec le label via for, CSS, JS). name est le nom de la donnée envoyée au serveur. PHP utilise name : $_POST['email'].
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
@@ -79,7 +79,15 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** :  test F12 avec et sans la ligne.
 - **Apprentissage** : sans meta viewport, une page n'est pas vraiment responsive sur mobile
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+### Échange n° 3
+
+- **Partie / niveau** :  partie 2 / niveau 1 
+- **Essai seul avant le prompt** :  10 min, formulaire rempli, doute sur id et name qui ont la même valeur
+- **Prompt envoyé** :  Dans mon formulaire, id et name ont souvent la même valeur. À quoi sert chacun, et lequel PHP va lire ?
+- **Réponse retenue** :  id identifie l'élément dans la page (label for, CSS, JS) ; name est la clé envoyée au serveur, lue par PHP avec $_POST['name'].
+- **Réponse rejetée ou modifiée** :  l'IA proposait d'ajouter un pattern sur l'e-mail ; rejeté, type="email" suffit pour l'énoncé.
+- **Vérification effectuée** :  documentation MDN de input ; envoi du formulaire et lecture de l'URL / onglet Réseau (F12) : seules les clés name apparaissent.
+- **Apprentissage** : id sert au navigateur, name sert au serveur.
 
 ---
 
