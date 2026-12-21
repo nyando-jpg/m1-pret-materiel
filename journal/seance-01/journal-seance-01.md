@@ -35,7 +35,7 @@ Une ligne par étape, remplie pendant le travail.
 | 21:45 | 1 | trous remplis, 4 équipements ajoutés, page ouverte dans le navigateur | td proposé à la place de nav, validateur W3C en panne (503) | trouver d'autre validateur |
 | 22:05 | 2 | formulaire complété, validation native testée (champ vide, e-mail faux), focus via label | aucune |  |
 | 22:25 | 3 | Bootstrap ajouté (CDN), navbar responsive, tableau rayé + pastilles, formulaire stylé, dates en col-md-6  | lien actif de la navbar non visible au départ | classe active + aria-current="page" sur le lien de la page courante |
-|  | 4 |  |  |  |
+| 22:45 | 4 | captures 360/768/1280 de liste et formulaire, débordement du tableau corrigé  | tableau qui dépassait à 360 px | div table-responsive autour du tableau |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
 
@@ -51,7 +51,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : la navigation se replie en dessous de 768 px (seuil md). C'est la classe navbar-expand-md qui commande ce seuil.
 
 ---
 
@@ -106,6 +106,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 | :---- | :---- | :---- | :---- |
 | td à la place de nav/main |td = cellule de tableau | nav et main |connaître les balises sémantiques  |
 | validateur 503|site W3C en panne | html5.validator.nu |avoir un validateur de secours  |
+| tableau coupé à 360 px |4 colonnes trop larges pour l'écran | div.table-responsive |tester en mode mobile dès le début  |
 ---
 
 ## 5\. Défi de niveau 3 (si réalisé)
