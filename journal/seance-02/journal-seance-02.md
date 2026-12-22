@@ -34,7 +34,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 20:45 | 1 | trous complétés, base créée avec init.php, .sqlite absent de Git | php non reconnu dans le terminal de VS Code | fermer et rouvrir VS Code |
 | 21:00 | 2 | tableau rempli depuis la base, pastilles selon l'état, message si liste vide | aucune |  |
 | 21:45 | 3 | ormulaire relié à la base, validation côté serveur, transaction, 6 tests faits | aucune |  |
-|  | 4 |  |  |  |
+| 22:30 | 4 | page détail reliée à la base, historique des prêts, erreur 404, redirection vers la page de l'équipement | aucune |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
 |  | 7 |  |  |  |
