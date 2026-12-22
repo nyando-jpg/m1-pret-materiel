@@ -35,7 +35,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 21:00 | 2 | tableau rempli depuis la base, pastilles selon l'état, message si liste vide | aucune |  |
 | 21:45 | 3 | ormulaire relié à la base, validation côté serveur, transaction, 6 tests faits | aucune |  |
 | 22:30 | 4 | page détail reliée à la base, historique des prêts, erreur 404, redirection vers la page de l'équipement | aucune |  |
-|  | 5 |  |  |  |
+| 22:45 | 5 | header.php et footer.php créés dans inc, utilisés par toutes les pages | aucun |  |
 |  | 6 |  |  |  |
 |  | 7 |  |  |  |
 
@@ -55,7 +55,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : 29 lignes étaient identiques entre mes pages. Si le fichier n'existe pas, include affiche un avertissement et la page continue, alors que require arrête tout. Ce qui est fragile : si j'oublie $titre dans une page, ou si je me trompe de nom, header.php ne marche plus bien, et rien ne me prévient avant d'ouvrir la page.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
