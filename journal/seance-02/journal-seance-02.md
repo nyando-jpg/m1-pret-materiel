@@ -37,7 +37,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 22:30 | 4 | page détail reliée à la base, historique des prêts, erreur 404, redirection vers la page de l'équipement | aucune |  |
 | 22:45 | 5 | header.php et footer.php créés dans inc, utilisés par toutes les pages | aucun |  |
 | 23:00 | 6 | recherche ajoutée, injection SQL et XSS reproduites puis corrigées | aucune |  |
-|  | 7 |  |  |  |
+| 23:15 | 7 | défi D : nombre d'équipements par état sur l'accueil | aucune |  |
 
 ### Questions posées par le TP
 
@@ -112,15 +112,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** :  
-- **Prompt envoyé** :  
-- **Réponse retenue** :  
-- **Réponse rejetée ou modifiée** :  
-- **Vérification effectuée** :  
-- **Apprentissage** :
+- **Partie / niveau** : partie 6 / niveau 2
+- **Essai seul avant le prompt** : j'ai fait la recherche ' OR '1'='1, mais je n'ai pas eu les 4 équipements
+- **Prompt envoyé** : « Fatal error: Uncaught PDOException: SQLSTATE[HY000]: General error: 1 unrecognized token: "' ORDER BY reference" in liste.php:9 »
+- **Réponse retenue** : il y avait une apostrophe en trop dans ma saisie. L'erreur prouve que la faille existe, car ma saisie change la requête SQL.
+- **Réponse rejetée ou modifiée** : la première réponse de l'IA donnait plusieurs causes possibles, elle ne pouvait pas trancher sans le message d'erreur exact
+- **Vérification effectuée** : même recherche sans l'apostrophe en trop : les 4 équipements s'affichent
+- **Apprentissage** : il faut donner le message d'erreur exact à l'IA, pas seulement dire que ça ne marche pas
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+### Échange n° 3
+
+- **Partie / niveau** : partie 7 / niveau 3, défi D
+- **Essai seul avant le prompt** : pas d'essai seul, le tableau de bord marchait déjà mais un état vide ne s'affichait pas
+- **Prompt envoyé** : « Dans mon tableau de bord, un état sans équipement ne s'affiche pas. Comment afficher 0, et quelle solution est la plus simple ? »
+- **Réponse retenue** : un tableau PHP avec les 3 états à 0, rempli ensuite avec le résultat de la requête
+- **Réponse rejetée ou modifiée** : la table etats avec LEFT JOIN, trop compliquée pour 3 états fixes
+- **Vérification effectuée** : j'ai prêté les 2 équipements disponibles, l'accueil affiche bien Disponible 0
+- **Apprentissage** : GROUP BY ne montre que les groupes qui existent, il ne peut pas inventer un 0
 
 ---
 
@@ -136,10 +144,10 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
-- **Résultat** (captures dans `journal/seance-02/captures/`) :  
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : D, tableau de bord
+- **Démarche suivie** : brouillon fait avec l'IA. Une seule requête avec GROUP BY et COUNT, puis une boucle qui affiche une carte par état. J'ai choisi GROUP BY pour éviter de faire une requête par état.
+- **Résultat** : 2 disponibles, 1 en panne, 1 prêté, et les nombres changent après un prêt (capture defi-d-tableau-de-bord.png)
+- **Limites constatées** : si un état n'a aucun équipement, sa carte ne s'affiche pas, au lieu d'afficher 0
 
 ---
 
