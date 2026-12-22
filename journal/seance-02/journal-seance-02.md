@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | :---- | :---- | :---- | :---- | :---- |
 | 20:45 | 1 | trous complétés, base créée avec init.php, .sqlite absent de Git | php non reconnu dans le terminal de VS Code | fermer et rouvrir VS Code |
 | 21:00 | 2 | tableau rempli depuis la base, pastilles selon l'état, message si liste vide | aucune |  |
-|  | 3 |  |  |  |
+| 21:45 | 3 | ormulaire relié à la base, validation côté serveur, transaction, 6 tests faits | aucune |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
@@ -51,7 +51,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : avec F5, la liste se recharge et rien n'est enregistré en double. Sans redirection, ce serait différent : le navigateur proposerait de renvoyer le formulaire, donc la même demande partirait deux fois.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -67,12 +67,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 | :---- | :---- | :---- |
-| Formulaire vide |  |  |
-| E-mail invalide |  |  |
-| Retour antérieur à la sortie |  |  |
-| Prêt valide : prêt enregistré, état de l'équipement modifié |  |  |
-| Actualisation (F5) après enregistrement |  |  |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement |  |  |
+| Formulaire vide | 5 erreurs affichées | oui |
+| E-mail invalide | erreur sur l'e-mail, saisie gardée | oui |
+| Retour antérieur à la sortie | erreur sur les dates | oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | retour à la liste, équipement « Prêté » | oui |
+| Actualisation (F5) après enregistrement | la liste se recharge, pas de nouveau prêt | oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | refusé, « équipement non disponible » | oui |
 
 ---
 
