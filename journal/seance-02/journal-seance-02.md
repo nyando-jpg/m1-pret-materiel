@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 21:45 | 3 | ormulaire relié à la base, validation côté serveur, transaction, 6 tests faits | aucune |  |
 | 22:30 | 4 | page détail reliée à la base, historique des prêts, erreur 404, redirection vers la page de l'équipement | aucune |  |
 | 22:45 | 5 | header.php et footer.php créés dans inc, utilisés par toutes les pages | aucun |  |
-|  | 6 |  |  |  |
+| 23:00 | 6 | recherche ajoutée, injection SQL et XSS reproduites puis corrigées | aucune |  |
 |  | 7 |  |  |  |
 
 ### Questions posées par le TP
@@ -59,7 +59,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : non, elle ne suffit pas. La requête préparée protège la base quand on envoie une valeur dans du SQL. L'échappement protège la page quand on affiche un texte. On ne peut pas remplacer l'un par l'autre : mon script a été enregistré avec une requête préparée, et il s'est quand même exécuté à l'affichage.
 
 ---
 
@@ -80,19 +80,19 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :  
-- **Recherche normale** (valeur saisie et résultat) :  
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :  
-- **Correction appliquée** (copiez la ligne de code) :  
-- **Résultat après correction** :
+- **Requête avec concaténation** (copiez la ligne de code) : $sql = "SELECT * FROM equipements WHERE designation LIKE '%$q%' ORDER BY reference"; 
+- **Recherche normale** (valeur saisie et résultat) :  « Caméra », 1 résultat (CA-007)
+- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :  la requête devient SELECT * FROM equipements WHERE designation LIKE '%' OR '1'='1%' ORDER BY reference. Les 4 équipements s'affichent. Mon apostrophe ferme le texte, donc la suite est lue comme du SQL. LIKE '%' accepte tout, donc tout s'affiche.
+- **Correction appliquée** (copiez la ligne de code) :  $requete = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference'); puis $requete->execute(["%$q%"]);
+- **Résultat après correction** : « Aucun équipement », ma saisie est cherchée comme un simple texte
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :  
-- **Valeur enregistrée** :  
-- **Comportement observé dans la page** :  
-- **Explication** :  
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** :  <?= $pret['emprunteur'] ?>
+- **Valeur enregistrée** :  <script>alert('XSS')</script>
+- **Comportement observé dans la page** :  une fenêtre « XSS » s'ouvre
+- **Explication** : le navigateur croit que le nom fait partie du code de la page, donc il l'exécute 
+- **Correction appliquée et résultat** : <?= e($pret['emprunteur']) ?>, le nom s'affiche comme du texte
 
 ---
 
