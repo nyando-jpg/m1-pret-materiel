@@ -1,3 +1,16 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+
+// Couleur de la pastille selon l'état
+$couleurs = [
+    'Disponible' => 'text-bg-success',
+    'Prêté'      => 'text-bg-warning',
+    'En panne'   => 'text-bg-danger',
+];
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -28,31 +41,28 @@
   <main class="container my-4">
     <h2 class="mb-3">Équipements</h2>
     <div class="table-responsive">
-        <table class="table table-striped table-hover">
+      <table class="table table-striped table-hover">
         <thead>
-            <tr>
+          <tr>
             <th>Référence</th><th>Désignation</th><th>État</th><th>Action</th>
-            </tr>
+          </tr>
         </thead>
         <tbody>
+          <?php if (count($equipements) === 0): ?>
             <tr>
-            <td>VP-001</td><td>Vidéoprojecteur</td><td><span class="badge text-bg-success">Disponible</span></td>
-            <td><a class="btn btn-sm btn-outline-primary" href="detail.php">Voir</a></td>
+              <td colspan="4">Aucun équipement</td>
             </tr>
+          <?php endif; ?>
+          <?php foreach ($equipements as $eq): ?>
             <tr>
-            <td>IP-001</td><td>Imprimante</td><td><span class="badge text-bg-warning">Prêté</span></td>
-            <td><a class="btn btn-sm btn-outline-primary" href="detail.php">Voir</a></td>
+              <td><?= e($eq['reference']) ?></td>
+              <td><?= e($eq['designation']) ?></td>
+              <td><span class="badge <?= $couleurs[$eq['etat']] ?>"><?= e($eq['etat']) ?></span></td>
+              <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
             </tr>
-            <tr>
-            <td>CG-001</td><td>Chargeur</td><td><span class="badge text-bg-danger">En panne</span></td>
-            <td><a class="btn btn-sm btn-outline-primary" href="detail.php">Voir</a></td>
-            </tr>
-            <tr>
-            <td>PC-001</td><td>Ordinateur portable</td><td><span class="badge text-bg-success">Disponible</span></td>
-            <td><a class="btn btn-sm btn-outline-primary" href="detail.php">Voir</a></td>
-            </tr>
+          <?php endforeach; ?>
         </tbody>
-        </table>
+      </table>
     </div>
   </main>
 

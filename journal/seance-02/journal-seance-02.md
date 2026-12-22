@@ -32,7 +32,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
 | 20:45 | 1 | trous complétés, base créée avec init.php, .sqlite absent de Git | php non reconnu dans le terminal de VS Code | fermer et rouvrir VS Code |
-|  | 2 |  |  |  |
+| 21:00 | 2 | tableau rempli depuis la base, pastilles selon l'état, message si liste vide | aucune |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
@@ -47,7 +47,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : c'est la même chose, <?= ?> est juste un raccourci de <?php echo ?>. (int) transforme l'id en nombre entier, comme ça on est sûr qu'il n'y a pas autre chose dans le lien.
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
