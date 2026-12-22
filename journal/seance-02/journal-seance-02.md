@@ -5,10 +5,10 @@
 | **Numéro ETU** | 3204 |
 | **Nom et prénom** | RATOVONJOELY Ny Ando Irintsoa |
 | **Date** | 22/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 3:15 |
 | **Dépôt public** | https://github.com/nyando-jpg/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** |  |
+| **Dernier commit** | 11:20 |
 | **Système et version de PHP** | Windows 11, PHP 8.6.1 |
 
 ---
@@ -154,45 +154,51 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 ## 8\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Différence entre GET et POST, avec un usage de chacun dans l'application**
+GET sert à lire, et les données sont dans l'URL : la recherche. POST sert à enregistrer : le formulaire de prêt.
 
 **2\. Pourquoi une requête préparée plutôt qu'une concaténation ?**
+La saisie reste une simple valeur. Elle ne peut pas changer la requête. On évite l'injection SQL.
 
 **3\. Rôle de `htmlspecialchars`, et faille évitée**
+Il transforme les caractères spéciaux en texte. On évite la faille XSS.
 
 **4\. Pourquoi rediriger après un POST réussi ?**
+Pour ne pas enregistrer deux fois si on appuie sur F5.
 
 **5\. Différence entre `include` et `require`**
+Si le fichier manque, include affiche un avertissement et continue. require arrête la page.
 
 **6\. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
+Le SQL et le HTML sont dans le même fichier. Le même code est répété dans plusieurs pages.
 
 ---
 
 ## 9\. Bilan
 
-- **Une notion maintenant claire** :  
-- **Une notion encore floue** :  
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
-- **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3\) : 1\. 2\. 3\.  
-- **Question à poser en début de séance 3** :
+- **Une notion maintenant claire** : la requête préparée
+- **Une notion encore floue** : la transaction
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : 
+- **Part du travail assistée par l'IA** (estimation en %) : 65 %
+- **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) : 1. Le SQL est dans les pages, avec le HTML. 2. Le tableau $couleurs est répété dans 3 fichiers. 3. formulaire.php fait tout : il vérifie, il enregistre et il affiche.
+- **Question à poser en début de séance 3** : où mettre le SQL pour ne plus l'avoir dans les pages ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ✅ | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ✅ | ☐ | ☐ |
+| Requêtes préparées | ☐ | ☐ | ✅ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ✅ | ☐ |
+| Échappement et failles XSS | ☐ | ✅ | ☐ | ☐ |
 
 ---
 
 ## 10\. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur  
-- [ ] Numéro ETU renseigné en tête de journal  
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public  
-- [ ] Captures dans `journal/seance-02/captures/`  
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés  
-- [ ] Tag `seance-02` créé et poussé
+- [ ✅] `php init.php` recrée la base sans erreur  
+- [ ✅] Numéro ETU renseigné en tête de journal  
+- [ ✅] Journal placé dans `journal/seance-02/` du dépôt public  
+- [ ✅] Captures dans `journal/seance-02/captures/`  
+- [ ✅] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés  
+- [ ✅] Tag `seance-02` créé et poussé
