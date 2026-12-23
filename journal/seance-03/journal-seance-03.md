@@ -35,7 +35,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | :---- | :---- | :---- | :---- | :---- |
 | 9:10 | 1 | public/index.php, helpers.php, config.php et db.php créés, adresses testées | aucune |  |
 | 9:45 | 2 | routes.php, router.php et actions provisoires créés, adresses testées, 404 et 405 vérifiés | aucune |  |
-|  | 3 |  |  |  |
+| 10:15 | 3 | pages migrées dans src et templates, route de retour ajoutée, anciens fichiers supprimés | aucune |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
@@ -52,7 +52,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : un seul fichier PHP est accessible, public/index.php. Avant, chaque page contenait la connexion à la base, l'inclusion du header et du footer, et son titre. Les couleurs des états étaient aussi répétées dans 3 fichiers. Maintenant, la connexion, la mise en page et les couleurs sont écrites une seule fois.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
@@ -109,6 +109,15 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** : j'ai enlevé la ligne, /equipements/3 affichait id = 0. Je l'ai remise, id = 3 est revenu.
 - **Apprentissage** : la première case de $trouve contient toujours tout le texte trouvé
 
+### Échange n° 3
+
+- **Partie / niveau** : partie 3 / niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : pas d'essai seul, je ne connaissais pas extract
+- **Prompt envoyé** : « Dans helpers.php, à quoi sert extract($donnees) dans la fonction vue() ? »
+- **Réponse retenue (résumé)** : extract transforme les clés du tableau en variables. Le gabarit peut utiliser $nombres directement.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée** : j'ai enlevé la ligne, j'ai eu « Undefined variable $nombres ». Je l'ai remise, la page marche.
+- **Apprentissage** : le gabarit ne connaît que les variables que l'action lui donne
 ---
 
 ## 6\. Erreurs et corrections
