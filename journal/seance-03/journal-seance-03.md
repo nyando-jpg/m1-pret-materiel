@@ -36,7 +36,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 9:10 | 1 | public/index.php, helpers.php, config.php et db.php créés, adresses testées | aucune |  |
 | 9:45 | 2 | routes.php, router.php et actions provisoires créés, adresses testées, 404 et 405 vérifiés | aucune |  |
 | 10:15 | 3 | pages migrées dans src et templates, route de retour ajoutée, anciens fichiers supprimés | aucune |  |
-|  | 4 |  |  |  |
+| 10:35 | 4 | 9 adresses testées avec curl, tous les codes sont bons | aucune |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
 
@@ -64,15 +64,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 | :---- | :---- | :---- |
-| `GET /` |  |  |
-| `GET /equipements/` |  |  |
-| `GET /equipements/3?q=x` |  |  |
-| `GET /equipements/999` |  |  |
-| `GET /equipements/abc` |  |  |
-| `POST /equipements` |  |  |
-| `GET /prets/3/retour` |  |  |
-| `POST /prets/3/retour` (prêt déjà rendu) |  |  |
-| `GET /index.php` |  |  |
+| `GET /` | 200, accueil | oui |
+| `GET /equipements/` | 200, la barre finale est enlevée | oui |
+| `GET /equipements/3?q=x` | 200, le paramètre q est ignoré | oui |
+| `GET /equipements/999` | 404, équipement introuvable | oui |
+| `GET /equipements/abc` | 404, aucune route ne correspond | oui |
+| `POST /equipements` | 405, l'adresse existe mais seulement en GET | oui |
+| `GET /prets/3/retour` | 405, l'adresse existe mais seulement en POST | oui |
+| `POST /prets/3/retour` (prêt déjà rendu) | 302, retour à la fiche, rien n'est modifié | oui |
+| `GET /index.php` | 404, cette adresse n'est pas dans les routes | oui |
 
 ---
 
