@@ -26,6 +26,9 @@
   </header>
 
   <main class="container my-4">
+    <?php if ($confirmation !== null): ?>
+      <div class="alert alert-success"><?= e($confirmation) ?></div>
+    <?php endif; ?>
 <?= $contenu ?>
   </main>
 

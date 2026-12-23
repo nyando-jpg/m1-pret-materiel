@@ -91,6 +91,7 @@ function action_enregistrer(): void
         throw $exception;
     }
 
+    confirmer('Prêt enregistré');
     rediriger('/equipements/' . (int) $valeurs['equipement']);
 }
 
@@ -122,6 +123,8 @@ function action_retour(int $id): void
             $pdo->rollBack();
             throw $exception;
         }
+
+        confirmer('Retour enregistré');
     }
 
     rediriger('/equipements/' . $pret['equipement_id']);

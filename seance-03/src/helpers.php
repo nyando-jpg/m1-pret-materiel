@@ -38,7 +38,23 @@ function vue(string $gabarit, array $donnees, string $titre): void
     require RACINE . "/templates/$gabarit.php";
     $contenu = ob_get_clean();
 
+    $confirmation = lire_confirmation();
+
     require RACINE . '/templates/layout.php';
+}
+
+// Garde un message dans la session pour la prochaine page
+function confirmer(string $texte): void
+{
+    $_SESSION['confirmation'] = $texte;
+}
+
+// Lit le message puis l'efface : il s'affiche donc une seule fois
+function lire_confirmation(): ?string
+{
+    $texte = $_SESSION['confirmation'] ?? null;
+    unset($_SESSION['confirmation']);
+    return $texte;
 }
 
 // Envoie le navigateur vers une autre adresse et arrête tout

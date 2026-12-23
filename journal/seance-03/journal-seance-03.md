@@ -38,7 +38,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 10:15 | 3 | pages migrées dans src et templates, route de retour ajoutée, anciens fichiers supprimés | aucune |  |
 | 10:35 | 4 | 9 adresses testées avec curl, tous les codes sont bons | aucune |  |
 | 10:55 | 5 | base mise dans public puis téléchargée, base remise dans data, 404 vérifiés | aucune |  |
-|  | 6 |  |  |  |
+| 13:00 | 6 | défi B : message affiché une seule fois après un prêt ou un retour, avec la session | aucune |  |
 
 ### Questions posées par le TP
 
@@ -118,6 +118,17 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** : aucune
 - **Vérification effectuée** : j'ai enlevé la ligne, j'ai eu « Undefined variable $nombres ». Je l'ai remise, la page marche.
 - **Apprentissage** : le gabarit ne connaît que les variables que l'action lui donne
+
+### Échange n° 4
+
+- **Partie / niveau** : partie 6 / niveau 3, défi B
+- **Essai seul avant le prompt (durée, résultat)** : pas d'essai seul, je ne comprenais pas pourquoi on efface le message
+- **Prompt envoyé** : « Dans lire_confirmation(), à quoi sert unset($_SESSION['confirmation']) ? »
+- **Réponse retenue (résumé)** : la session garde le message. unset l'efface après la lecture, pour l'afficher une seule fois.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée** : sans unset, le message reste après F5 et sur l'accueil. Avec unset, il disparaît.
+- **Apprentissage** : une donnée reste dans la session tant qu'on ne l'efface pas
+
 ---
 
 ## 6\. Erreurs et corrections
@@ -132,10 +143,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
-- **Résultat** (captures dans `journal/seance-03/captures/`) :  
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : B, message de confirmation
+- **Démarche suivie** : brouillon fait avec l'IA. L'action écrit le message dans la session, puis redirige. La page suivante lit le message et l'efface. J'ai choisi la session car une variable PHP est perdue après une redirection. Je n'ai pas mis le message dans l'URL, car il reviendrait à chaque F5.
+- **Résultat** : « Prêt enregistré » et « Retour enregistré » s'affichent une seule fois (capture defi-b-confirmation.png)
+- **Limites constatées** : un seul message à la fois. Si deux onglets sont ouverts, le message peut s'afficher dans le mauvais onglet.
 
 ---
 
