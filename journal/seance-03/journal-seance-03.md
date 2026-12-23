@@ -37,7 +37,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 9:45 | 2 | routes.php, router.php et actions provisoires créés, adresses testées, 404 et 405 vérifiés | aucune |  |
 | 10:15 | 3 | pages migrées dans src et templates, route de retour ajoutée, anciens fichiers supprimés | aucune |  |
 | 10:35 | 4 | 9 adresses testées avec curl, tous les codes sont bons | aucune |  |
-|  | 5 |  |  |  |
+| 10:55 | 5 | base mise dans public puis téléchargée, base remise dans data, 404 vérifiés | aucune |  |
 |  | 6 |  |  |  |
 
 ### Questions posées par le TP
@@ -56,7 +56,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : la configuration, les mots de passe et les bases de données doivent rester hors du dossier public. Le code PHP peut les lire, mais pas le navigateur. Il ne faut pas non plus mettre les mots de passe sur GitHub.
 
 ---
 
@@ -78,10 +78,10 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 4\. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :  
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :  
-- **Explication du risque** :  
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : http://localhost:8000/pret.sqlite, code 200, le fichier se télécharge 
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : 404, 404, 404
+- **Explication du risque** : n'importe qui peut télécharger la base et lire les noms et les e-mails des emprunteurs
+- **Règle d'architecture retenue** : dans public/, on met seulement index.php et les fichiers comme le CSS et les images
 
 ---
 
