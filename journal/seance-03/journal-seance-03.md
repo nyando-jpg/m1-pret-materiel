@@ -34,7 +34,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
 | 9:10 | 1 | public/index.php, helpers.php, config.php et db.php créés, adresses testées | aucune |  |
-|  | 2 |  |  |  |
+| 9:45 | 2 | routes.php, router.php et actions provisoires créés, adresses testées, 404 et 405 vérifiés | aucune |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
@@ -48,7 +48,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : ... donne les valeurs du tableau une par une à la fonction, par exemple action_detail(3). 404 veut dire que l'adresse n'existe pas. 405 veut dire que l'adresse existe, mais pas avec cette méthode. Comme ça, on sait où est l'erreur. On convertit en entier dans le routeur pour le faire une seule fois : toutes les actions reçoivent un vrai nombre.
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
@@ -91,25 +91,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
-- **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 1 / niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : pas d'essai seul, je ne connaissais pas static
+- **Prompt envoyé** : « Dans db.php, à quoi sert le mot static devant $pdo ? »
+- **Réponse retenue (résumé)** : la variable garde sa valeur entre deux appels, donc la connexion s'ouvre une seule fois
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée** : j'ai comparé deux appels de connecter(). Avec static : true. Sans static : false.
+- **Apprentissage** : static permet à une fonction de se souvenir d'une valeur
 
 ### Échange n° 2
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
-- **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+- **Partie / niveau** : partie 2 / niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : pas d'essai seul, je ne comprenais pas cette ligne
+- **Prompt envoyé** : « Dans router.php, à quoi sert array_shift($trouve) ? »
+- **Réponse retenue (résumé)** : preg_match met d'abord tout le chemin dans $trouve, puis l'id. array_shift enlève le chemin pour garder seulement l'id.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée** : j'ai enlevé la ligne, /equipements/3 affichait id = 0. Je l'ai remise, id = 3 est revenu.
+- **Apprentissage** : la première case de $trouve contient toujours tout le texte trouvé
 
 ---
 
