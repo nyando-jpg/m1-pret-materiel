@@ -5,10 +5,10 @@
 | **Numéro ETU** | 3204 |
 | **Nom et prénom** | RATOVONJOELY Ny Ando Irintsoa |
 | **Date** |23/12/2026  |
-| **Durée réelle** |  |
+| **Durée réelle** | 4:00 |
 | **Dépôt public** |https://github.com/nyando-jpg/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** |  |
+| **Dernier commit** | 13:10 |
 | **Système et version de PHP** | Windows 11, PHP 8.6.1 |
 
 ---
@@ -19,14 +19,16 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ✅| ☐ |
+| Écrire une expression régulière simple | ☐ | ✅ | ☐ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ |✅ | ☐ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ✅ | ☐ | ☐ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ✅ | ☐ | ☐ |
 
 Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez repérés à la fin du TP précédent.
-
+1. Le SQL est dans les pages, avec le HTML.
+2. Le tableau $couleurs est répété dans 3 fichiers.
+3. formulaire.php fait tout : il vérifie, il enregistre et il affiche.
 ---
 
 ## 2\. Journal des étapes
@@ -137,7 +139,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 | :---- | :---- | :---- | :---- |
-|  |  |  |  |
+| Warning: Undefined variable $nombres in templates/accueil.php on line 4 | extract enlevé exprès pour un test, le gabarit ne reçoit plus ses variables | extract remis dans vue() | vérifier que l'action donne toutes les variables au gabarit |
 
 ---
 
@@ -153,46 +155,52 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 ## 8\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
+Toutes les pages passent par un seul fichier, public/index.php. Avant, je répétais le même code dans chaque page.
 
 **2\. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
+Pour que personne ne puisse ouvrir mon code ou ma base de données.
 
 **3\. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
+L'adresse demandée, par exemple /equipements/3?q=cam. parse_url garde seulement /equipements/3.
 
 **4\. Quelle différence entre une erreur 404 et une erreur 405 ?**
+404 : la page n'existe pas. 405 : la page existe, mais pas avec cette méthode (GET ou POST).
 
 **5\. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
+ob_start garde le HTML en mémoire. ob_get_clean le récupère pour le mettre dans la mise en page.
 
 **6\. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
+Le SQL est mélangé avec les actions. Toutes les fonctions sont globales.
 
 ---
 
 ## 9\. Bilan
 
-- **Une notion maintenant claire** :  
-- **Une notion encore floue** :  
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
-- **Trois limites de mon code actuel (pour la séance 4\)** : 1\. 2\. 3\.  
-- **Question à poser en début de séance 4** :
+- **Une notion maintenant claire** : le routeur
+- **Une notion encore floue** : les expressions régulières
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : 
+- **Part du travail assistée par l'IA** (estimation en %) : 55 %
+- **Trois limites de mon code actuel (pour la séance 4)** : 1. Les actions sont des fonctions globales. 2. Le SQL est au milieu des actions. 3. Il n'y a pas d'objet pour un équipement ou un prêt.
+- **Question à poser en début de séance 4** : comment ranger le SQL dans des classes ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ✅ | ☐ |
+| Écrire une expression régulière simple | ☐ | ☐ | ✅ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ✅ | ☐ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ✅ | ☐ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ✅ | ☐ | ☐ |
 
 ---
 
 ## 10\. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application  
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement  
-- [ ] Numéro ETU renseigné en tête de journal  
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public  
-- [ ] Captures dans `journal/seance-03/captures/`  
-- [ ] Sources placées dans `seance-03/`, commits poussés  
-- [ ] Tag `seance-03` créé et poussé
+- [ ✅] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application  
+- [✅ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement  
+- [✅ ] Numéro ETU renseigné en tête de journal  
+- [ ✅] Journal placé dans `journal/seance-03/` du dépôt public  
+- [✅ ] Captures dans `journal/seance-03/captures/`  
+- [✅ ] Sources placées dans `seance-03/`, commits poussés  
+- [ ✅] Tag `seance-03` créé et poussé
