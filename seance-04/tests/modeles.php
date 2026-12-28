@@ -53,6 +53,11 @@ verifier($erreurs === ["L'e-mail n'est pas valide."], 'valider() refuse un e-mai
 $erreurs = Pret::valider(array_merge($valide, ['equipement' => '2']));
 verifier($erreurs === ["L'équipement choisi n'est pas disponible."], 'valider() refuse un équipement déjà prêté');
 
+verifier(Pret::valider(array_merge($valide, ['date_retour' => '2027-01-11'])) === [], 'valider() accepte 14 jours');
+
+$erreurs = Pret::valider(array_merge($valide, ['date_retour' => '2027-01-12']));
+verifier($erreurs === ['Un prêt ne peut pas dépasser 14 jours.'], 'valider() refuse 15 jours');
+
 // ---- Pret::enregistrer et Pret::rendre ----
 Pret::enregistrer($valide);
 $prets = Pret::deEquipement(3);

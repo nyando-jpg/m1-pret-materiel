@@ -38,8 +38,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |19:00 | 1 |dossiers créés, classes Database et Equipement écrites |aucune | |
 |19:30 | 2 |chargeur automatique, index.php et config déplacée, modèle testé avec essai.php | classe Equipement introuvable quand le fichier s'appelle Equipements.php |fichier renommé comme la classe |
 | 19:55| 3 |Request, Router, Controller, Pret et 3 contrôleurs créés, vues déplacées, src et templates supprimés |page d'erreur cassée quand erreur() est protected | erreur() remise en public|
-|19:30 | 4 | tests/modeles.php écrit, 13 vérifications réussies sur une base temporaire|Warning : DB_FILE définie deux fois| config.php définit DB_FILE seulement si elle n'existe pas|
-| | 5 | | | |
+|20:30 | 4 | tests/modeles.php écrit, 13 vérifications réussies sur une base temporaire|Warning : DB_FILE définie deux fois| config.php définit DB_FILE seulement si elle n'existe pas|
+|21:00 | 5 | règle des 14 jours ajoutée dans Pret, 15 vérifications réussies, audit des dépendances| grep ne trouve pas $_GET, même quand il existe|apostrophes et \ devant $  |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -62,7 +62,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse :
+> Réponse : un seul fichier de l'application, app/Models/Pret.php, et aussi tests/modeles.php pour les tests. En séance 2, il y avait aussi un seul fichier, formulaire.php, mais la règle était au milieu du HTML et du SQL, et on ne pouvait pas la tester sans navigateur.
 
 ---
 
@@ -70,19 +70,19 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+| Nombre de vérifications écrites et nombre réussies | 15 écrites, 15 réussies | oui |
+| `grep -rn "Database" app/Controllers app/Views` | rien | oui |
+| `grep -rnE "echo\|<html\|<div" app/Models` | rien | oui |
+| `grep -rnE '\$_GET\|\$_POST' app/Models app/Views` | rien (lancé avec git grep) | oui |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | mêmes codes | oui |
 
 ---
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
-- **Même modification dans la séance 2 : fichiers concernés** :
-- **Conclusion sur la séparation des responsabilités** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : 1 fichier de l'application, app/Models/Pret.php, et 1 fichier de test, tests/modeles.php
+- **Même modification dans la séance 2 : fichiers concernés** : 1 fichier, formulaire.php, qui mélange validation, SQL et HTML
+- **Conclusion sur la séparation des responsabilités** : le nombre de fichiers est le même, mais la règle est plus facile à trouver et à tester. Le contrôleur et la vue ne changent pas.
 
 ---
 
@@ -120,6 +120,15 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** : $LASTEXITCODE donne 0. Avec une vérification fausse, il donne 1.
 - **Apprentissage** : un autre programme peut savoir si les tests passent grâce au code de sortie
 
+### Échange n° 4
+
+- **Partie / niveau** : partie 5 / niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : pas d'essai seul, je ne comprenais pas le \
+- **Prompt envoyé** : « Dans la commande grep, à quoi sert \ devant $_GET ? »
+- **Réponse retenue (résumé)** : $ veut dire fin de ligne. \$ cherche le vrai caractère $.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée** : dans app/Core, sans \ rien ne s'affiche, avec \ je vois 2 lignes de Request.php
+- **Apprentissage** : un audit qui n'affiche rien peut aussi être une mauvaise commande
 ---
 
 ## 6. Erreurs et corrections

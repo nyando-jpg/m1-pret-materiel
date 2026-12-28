@@ -7,6 +7,8 @@ use PDOException;
 
 class Pret
 {
+    private const DUREE_MAX = 14; // en jours
+
     // Un prêt, ou false s'il n'existe pas
     public static function trouver(int $id): array|false
     {
@@ -47,6 +49,9 @@ class Pret
         }
         if ($sortieOk && $retourOk && $valeurs['date_retour'] < $valeurs['date_sortie']) {
             $erreurs[] = 'Le retour prévu ne peut pas être avant la sortie.';
+        }
+        if ($sortieOk && $retourOk && self::duree($valeurs['date_sortie'], $valeurs['date_retour']) > self::DUREE_MAX) {
+            $erreurs[] = 'Un prêt ne peut pas dépasser ' . self::DUREE_MAX . ' jours.';
         }
 
         if (!Equipement::estDisponible((int) $valeurs['equipement'])) {
@@ -116,5 +121,11 @@ class Pret
     {
         $date = DateTime::createFromFormat('Y-m-d', $texte);
         return $date !== false && $date->format('Y-m-d') === $texte;
+    }
+
+    // Nombre de jours entre deux dates (négatif si le retour est avant la sortie)
+    private static function duree(string $sortie, string $retour): int
+    {
+        return (int) (new DateTime($sortie))->diff(new DateTime($retour))->format('%r%a');
     }
 }
