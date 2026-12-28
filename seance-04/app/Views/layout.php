@@ -17,8 +17,8 @@
         </button>
         <div class="collapse navbar-collapse" id="menu">
           <div class="navbar-nav">
-            <a class="nav-link <?= str_starts_with(chemin_courant(), '/equipements') ? 'active' : '' ?>" href="<?= url('/equipements') ?>">Équipements</a>
-            <a class="nav-link <?= chemin_courant() === '/prets/nouveau' ? 'active' : '' ?>" href="<?= url('/prets/nouveau') ?>">Nouveau prêt</a>
+            <a class="nav-link <?= str_starts_with($chemin, '/equipements') ? 'active' : '' ?>" href="<?= url('/equipements') ?>">Équipements</a>
+            <a class="nav-link <?= $chemin === '/prets/nouveau' ? 'active' : '' ?>" href="<?= url('/prets/nouveau') ?>">Nouveau prêt</a>
           </div>
         </div>
       </div>
