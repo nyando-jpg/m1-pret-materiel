@@ -38,7 +38,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |19:00 | 1 |dossiers créés, classes Database et Equipement écrites |aucune | |
 |19:30 | 2 |chargeur automatique, index.php et config déplacée, modèle testé avec essai.php | classe Equipement introuvable quand le fichier s'appelle Equipements.php |fichier renommé comme la classe |
 | 19:55| 3 |Request, Router, Controller, Pret et 3 contrôleurs créés, vues déplacées, src et templates supprimés |page d'erreur cassée quand erreur() est protected | erreur() remise en public|
-| | 4 | | | |
+|19:30 | 4 | tests/modeles.php écrit, 13 vérifications réussies sur une base temporaire|Warning : DB_FILE définie deux fois| config.php définit DB_FILE seulement si elle n'existe pas|
 | | 5 | | | |
 | | 6 | | | |
 
@@ -58,7 +58,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : on ne teste pas les contrôleurs, le routeur, les vues et les redirections. Ils ont besoin d'une vraie requête HTTP, et rediriger() et erreur() arrêtent le script avec exit. L'affichage doit être vérifié dans le navigateur.
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
@@ -110,7 +110,15 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** : var_dump sur /equipements/3, j'ai vu EquipementController, detail et 3
 - **Apprentissage** : on peut appeler une méthode dont le nom est dans une variable
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+### Échange n° 3
+
+- **Partie / niveau** : partie 4 / niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : pas d'essai seul, je ne connaissais pas le code de sortie
+- **Prompt envoyé** : « Dans modeles.php, à quoi sert exit($echecs > 0 ? 1 : 0) ? »
+- **Réponse retenue (résumé)** : le script renvoie 0 si tout est bon, 1 s'il y a un échec
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée** : $LASTEXITCODE donne 0. Avec une vérification fausse, il donne 1.
+- **Apprentissage** : un autre programme peut savoir si les tests passent grâce au code de sortie
 
 ---
 
@@ -122,6 +130,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 |---|---|---|---|
 | Uncaught Error: Class "App\Models\Equipement" not found in essai.php:7 | fichier renommé exprès en Equipements.php pour un test | nom Equipement.php remis | donner au fichier le même nom que la classe |
 | Uncaught Error: Call to protected method App\Core\Controller::erreur() from scope App\Core\Router in app/Core/Router.php:40 | erreur() mise en protected exprès pour un test | public remis | mettre public une méthode appelée par une autre classe |
+| Warning: Constant DB_FILE already defined in config/config.php on line 3 | DB_FILE définie dans le test et dans config.php | if (!defined('DB_FILE')) ajouté dans config.php | vérifier qu'une constante n'existe pas avant de la définir |
 ---
 
 ## 7. Défi de niveau 3 (si réalisé)

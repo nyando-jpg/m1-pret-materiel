@@ -19,4 +19,10 @@ class Database
 
         return self::$pdo;
     }
+
+    // Ferme la connexion (Windows refuse de supprimer une base encore ouverte)
+    public static function fermer(): void
+    {
+        self::$pdo = null;
+    }
 }
