@@ -40,7 +40,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 19:55| 3 |Request, Router, Controller, Pret et 3 contrôleurs créés, vues déplacées, src et templates supprimés |page d'erreur cassée quand erreur() est protected | erreur() remise en public|
 |20:30 | 4 | tests/modeles.php écrit, 13 vérifications réussies sur une base temporaire|Warning : DB_FILE définie deux fois| config.php définit DB_FILE seulement si elle n'existe pas|
 |21:00 | 5 | règle des 14 jours ajoutée dans Pret, 15 vérifications réussies, audit des dépendances| grep ne trouve pas $_GET, même quand il existe|apostrophes et \ devant $  |
-| | 6 | | | |
+|21:45 | 6 | défi B : page /prets/retards et Pret::enRetard()| page vide avec = NULL, sans message d'erreur|IS NULL à la place |
 
 ### Questions posées par le TP
 
@@ -129,6 +129,17 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** : aucune
 - **Vérification effectuée** : dans app/Core, sans \ rien ne s'affiche, avec \ je vois 2 lignes de Request.php
 - **Apprentissage** : un audit qui n'affiche rien peut aussi être une mauvaise commande
+
+### Échange n° 5
+
+- **Partie / niveau** : partie 6 / niveau 3, défi B
+- **Essai seul avant le prompt (durée, résultat)** : pas d'essai seul, je ne connaissais pas IS NULL
+- **Prompt envoyé** : « Dans enRetard(), pourquoi IS NULL et pas = NULL ? »
+- **Réponse retenue (résumé)** : NULL veut dire pas de valeur. = NULL n'est jamais vrai, il faut IS NULL.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée** : avec = NULL, la page est vide. Avec IS NULL, le prêt de Hery revient.
+- **Apprentissage** : une requête SQL fausse peut ne donner aucune erreur
+
 ---
 
 ## 6. Erreurs et corrections
@@ -144,10 +155,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-04/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : B, prêts en retard
+- **Démarche suivie** : brouillon fait avec l'IA. Le SQL est dans Pret::enRetard(), le contrôleur appelle le modèle, la vue affiche le tableau. J'ai choisi un JOIN pour avoir l'équipement avec une seule requête. La date est un paramètre, pour pouvoir tester avec une date fixe.
+- **Résultat** (captures dans `journal/seance-04/captures/`) : la page /prets/retards affiche le prêt de Hery, et 17 vérifications réussies (capture defi-b-retards.png)
+- **Limites constatées** : la page n'affiche pas le nombre de jours de retard et n'envoie pas d'e-mail à l'emprunteur
 
 ---
 

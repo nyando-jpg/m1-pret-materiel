@@ -27,6 +27,21 @@ class Pret
         return $stmt->fetchAll();
     }
 
+    // Les prêts non rendus dont la date de retour prévue est dépassée
+    public static function enRetard(?string $jour = null): array
+    {
+        $stmt = Database::connexion()->prepare(
+            'SELECT prets.*, equipements.reference, equipements.designation
+             FROM prets
+             JOIN equipements ON equipements.id = prets.equipement_id
+             WHERE prets.date_retour_effective IS NULL
+               AND prets.date_retour_prevue < :jour
+             ORDER BY prets.date_retour_prevue'
+        );
+        $stmt->execute([':jour' => $jour ?? date('Y-m-d')]);
+        return $stmt->fetchAll();
+    }
+
     // Renvoie la liste des erreurs (vide si tout est bon)
     public static function valider(array $valeurs): array
     {

@@ -58,6 +58,12 @@ verifier(Pret::valider(array_merge($valide, ['date_retour' => '2027-01-11'])) ==
 $erreurs = Pret::valider(array_merge($valide, ['date_retour' => '2027-01-12']));
 verifier($erreurs === ['Un prêt ne peut pas dépasser 14 jours.'], 'valider() refuse 15 jours');
 
+// ---- Pret::enRetard (le prêt n° 3 doit revenir le 2026-12-20) ----
+verifier(Pret::enRetard('2026-12-20') === [], 'enRetard() est vide le jour du retour prévu');
+
+$retards = Pret::enRetard('2026-12-21');
+verifier(count($retards) === 1 && $retards[0]['reference'] === 'PC-014', 'enRetard() trouve PC-014 le lendemain');
+
 // ---- Pret::enregistrer et Pret::rendre ----
 Pret::enregistrer($valide);
 $prets = Pret::deEquipement(3);

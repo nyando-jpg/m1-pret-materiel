@@ -19,6 +19,7 @@
           <div class="navbar-nav">
             <a class="nav-link <?= str_starts_with($chemin, '/equipements') ? 'active' : '' ?>" href="<?= url('/equipements') ?>">Équipements</a>
             <a class="nav-link <?= $chemin === '/prets/nouveau' ? 'active' : '' ?>" href="<?= url('/prets/nouveau') ?>">Nouveau prêt</a>
+            <a class="nav-link <?= $chemin === '/prets/retards' ? 'active' : '' ?>" href="<?= url('/prets/retards') ?>">Retards</a>
           </div>
         </div>
       </div>
