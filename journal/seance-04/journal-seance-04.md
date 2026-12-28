@@ -36,7 +36,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 |19:00 | 1 |dossiers créés, classes Database et Equipement écrites |aucune | |
-| | 2 | | | |
+|19:30 | 2 |chargeur automatique, index.php et config déplacée, modèle testé avec essai.php | classe Equipement introuvable quand le fichier s'appelle Equipements.php |fichier renommé comme la classe |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -50,7 +50,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : PHP appelle le chargeur quand on utilise une classe pas encore chargée. Si le nom du fichier est différent du nom de la classe, le chargeur ne trouve pas le fichier et PHP affiche « Class not found ».
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
@@ -92,13 +92,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 2 / niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : pas d'essai seul, je ne comprenais pas cette ligne
+- **Prompt envoyé** : « Dans autoload.php, à quoi sert str_replace('\\', '/', ...) ? »
+- **Réponse retenue (résumé)** : il change les \ du nom de la classe en /, pour avoir le chemin du fichier
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée** : j'ai affiché $chemin, j'ai vu Models/Equipement.php puis Core/Database.php
+- **Apprentissage** : le nom complet de la classe donne le chemin de son fichier
 
 ### Échange n° 2
 
@@ -120,7 +120,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Uncaught Error: Class "App\Models\Equipement" not found in essai.php:7 | fichier renommé exprès en Equipements.php pour un test | nom Equipement.php remis | donner au fichier le même nom que la classe |
 
 ---
 
