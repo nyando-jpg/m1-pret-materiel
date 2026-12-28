@@ -5,10 +5,10 @@
 | **Numéro ETU** | 3204 |
 | **Nom et prénom** | Ratovonjoely Ny Ando Irintsoa |
 | **Date** | 28/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 21:55|
 | **Dépôt public** | https://github.com/nyando-jpg/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** | |
+| **Dernier commit** | 3:15|
 | **Système et version de PHP** | Windows 11, PHP 8.6.1 |
 
 ---
@@ -166,60 +166,60 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+> Le modèle gère les données et les règles. La vue affiche le HTML. Le contrôleur reçoit la requête, appelle le modèle et choisit la vue.
 
 **2. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-> 
+> Le modèle ne connaît ni le HTML ni $_GET. La vue et le contrôleur ne font pas de SQL.
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
-> 
+> Il charge une classe quand on l'utilise. App\Models\Pret donne app/Models/Pret.php.
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+> C'est plus rapide, on peut relancer les tests à chaque changement, et on teste seulement les règles.
 
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+> static s'appelle sur la classe : Equipement::trouver(3). Une méthode d'instance s'appelle sur un objet : $routeur->repartir(...).
 
 **6. Deux limites de ce MVC fait maison**
 
-> 
+> Il faut maintenir soi-même le routeur et le reste. Il manque des fonctions, comme la connexion des utilisateurs ou la protection CSRF des formulaires.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : le rôle du modèle, de la vue et du contrôleur
+- **Une notion encore floue** : les espaces de noms
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : aucune
+- **Part du travail assistée par l'IA** (estimation en %) : 90 %
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 5** :
+  1. le routeur (Router.php)
+  2. la lecture de la requête (Request.php)
+  3. le chargeur automatique (autoload.php)
+- **Question à poser en début de séance 5** : comment Composer remplace-t-il notre chargeur automatique ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ✅ | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ✅ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ✅ | ☐ |
+| Écrire un test automatisé simple | ☐ | ☐ | ✅ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☐ |✅ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-04/` du dépôt public
-- [ ] Captures dans `journal/seance-04/captures/`
-- [ ] Sources placées dans `seance-04/`, commits poussés
-- [ ] Tag `seance-04` créé et poussé
+- [ ✅] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [✅ ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
+- [✅ ] Numéro ETU renseigné en tête de journal
+- [ ✅] Journal placé dans `journal/seance-04/` du dépôt public
+- [ ✅] Captures dans `journal/seance-04/captures/`
+- [ ✅] Sources placées dans `seance-04/`, commits poussés
+- [ ✅] Tag `seance-04` créé et poussé
