@@ -38,7 +38,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 14:35| 1 |Flight installé avec Composer, autoload.php maison remplacé par celui de Composer |la classe App\Core\Database n'est pas trouvée |section autoload ajoutée dans composer.json, puis composer dump-autoload  |
 | 15:30 | 2 | point d'entrée et 3 routes écrits avec Flight, 2 contrôleurs sans héritage | erreur 500 quand la méthode detail déclare int $id | string $id remis, puis conversion avec (int) dans le contrôleur |
 | 15:50 | 3 | routes des prêts et PretController migrés vers Flight, Router, Request et Controller supprimés | la classe App\Controllers\Flight n'est pas trouvée pendant un test | use Flight; remis en haut de PretController.php |
-| | 4 | | | |
+| 16:15 | 4 | tableau de comparaison rempli, lignes comptées avec git diff | flight.debug était resté dans public/index.php après un test | ligne supprimée |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -52,9 +52,19 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 > Réponse : c'est Flight qui crée l'objet contrôleur. Dans la route, je donne seulement le nom de la classe et de la méthode. Avec int $id, on a une erreur 500 : « App\Controllers\EquipementController::detail(): Argument #1 ($id) must be of type int, string given ». Une valeur de l'URL est toujours une chaîne, et Flight utilise strict_types=1, donc PHP ne la convertit pas en nombre. Il faut déclarer string $id et convertir avec (int).
 
+> Réponse : c'est Flight qui crée l'objet contrôleur. (...)
+
+| Fonction | Séance 4 (code écrit par vous) | ...
+|---|---|---|---|
+| ... |
+| Chargement des classes | autoload.php | Composer (PSR-4), pas Flight | 14 |
+
+**Partie 4 : quelle conclusion tirez-vous du tableau (...) ?**
+
+> Réponse : Flight prend en charge les routes (...)
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
-> Réponse :
+> Réponse : Flight prend en charge les routes, la lecture de la requête, le rendu des vues, les réponses 404 et 405 et la redirection. Il me reste les modèles, la validation, les gabarits HTML et les règles de gestion, comme la limite de 14 jours. Le dossier app/ a environ 100 lignes de moins.
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
@@ -116,6 +126,14 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** : sans 'contenu', la liste s'affiche sans menu ni style. Avec, la page est complète.
 - **Apprentissage (une phrase, avec vos mots)** : on rend d'abord la vue, puis la mise en page autour
 
+### Échange n° 4
+- **Partie / niveau** : partie 4 / niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : pas d'essai seul, je ne connaissais pas cette option
+- **Prompt envoyé** : « Dans git diff --no-index, à quoi sert --no-index ? »
+- **Réponse retenue (résumé)** : cette option compare deux dossiers entre eux
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : sans l'option, rien ne s'affiche. Avec, je vois 60 lignes ajoutées et 158 supprimées.
+- **Apprentissage (une phrase, avec vos mots)** : une commande qui n'affiche rien ne veut pas dire qu'il n'y a pas de différence
 ---
 
 ## 6. Erreurs et corrections

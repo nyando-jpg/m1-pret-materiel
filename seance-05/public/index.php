@@ -10,5 +10,4 @@ Flight::set('flight.views.path', RACINE . '/app/Views');
 
 require RACINE . '/config/routes.php';
 
-Flight::set('flight.debug', true);
 Flight::start();
