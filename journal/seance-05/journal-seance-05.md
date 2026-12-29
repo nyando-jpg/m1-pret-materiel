@@ -5,10 +5,10 @@
 | **Numéro ETU** | 3204 |
 | **Nom et prénom** | Ratovonjoely Ny Ando Irintsoa |
 | **Date** | 29/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 4:00|
 | **Dépôt public** | https://github.com/nyando-jpg/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-05/journal-seance-05.md` |
-| **Dernier commit** | |
+| **Dernier commit** | Séance 5 : journal complété|
 | **Système et version de PHP** | Windows 11, PHP 8.6.1 , composer 2.11.4 |
 
 ---
@@ -185,41 +185,41 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Apport de Composer à un projet PHP**
 
-> 
+> Composer installe les bibliothèques et leurs bonnes versions. Il charge aussi les classes automatiquement.
 
 **2. Pourquoi versionner `composer.lock` mais pas `vendor/` ?**
 
-> 
+> composer.lock garde les versions exactes. vendor/ est lourd et se reconstruit avec composer install.
 
 **3. Comment Flight associe-t-il une route à une méthode de contrôleur ?**
 
-> 
+> Flight::route() relie une méthode HTTP et une adresse à une classe et une méthode. Flight trouve la route, crée le contrôleur et lui donne les paramètres.
 
 **4. Un comportement de Flight qui a différé de votre routeur de la séance 4**
 
-> 
+> Flight redirige avec 303, mon routeur utilisait 302.
 
 **5. Deux éléments que Flight ne fournit pas et que l'application doit toujours écrire**
 
-> 
+> Les modèles (accès aux données) et la validation des formulaires.
 
 **6. Une raison d'utiliser un micro-framework et une raison de s'en passer**
 
-> 
+> Pour : moins de code à écrire et à maintenir. Contre : on dépend d'une bibliothèque qu'il faut apprendre et mettre à jour.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : les routes avec Flight
+- **Une notion encore floue** : les expressions régulières
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : vendor/flightphp/core/flight/net/Route.php, ligne 167
+- **Part du travail assistée par l'IA** (estimation en %) : 60 %
 - **Résultat de l'installation de Docker (pour la séance 6)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 6** :
+  1. Docker ne peut pas être installé sur mon premier ordinateur, j'utilise un autre ordinateur
+  2. Version de Docker : 27.5.1
+  3. L'image hello-world lancée depuis Docker Desktop affiche « Hello from Docker! »
+- **Question à poser en début de séance 6** : pourquoi utiliser Docker si PHP est déjà installé sur mon ordinateur ?
 
 ### Niveau perçu après la séance
 
