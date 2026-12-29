@@ -37,7 +37,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 |---|---|---|---|---|
 | 14:35| 1 |Flight installé avec Composer, autoload.php maison remplacé par celui de Composer |la classe App\Core\Database n'est pas trouvée |section autoload ajoutée dans composer.json, puis composer dump-autoload  |
 | 15:30 | 2 | point d'entrée et 3 routes écrits avec Flight, 2 contrôleurs sans héritage | erreur 500 quand la méthode detail déclare int $id | string $id remis, puis conversion avec (int) dans le contrôleur |
-| | 3 | | | |
+| 15:50 | 3 | routes des prêts et PretController migrés vers Flight, Router, Request et Controller supprimés | la classe App\Controllers\Flight n'est pas trouvée pendant un test | use Flight; remis en haut de PretController.php |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -68,13 +68,12 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 |---|---|---|
 | `GET /` | 200, tableau de bord | oui |
 | `GET /equipements/2` | 200, fiche de l'équipement | oui |
-| `GET /equipements/abc` | 404, page de Flight | oui |
+| `GET /equipements/abc` | 404, notre page « Page introuvable » | oui |
 | `GET /equipements/999` | 404, « Équipement introuvable » | oui |
-| `POST /prets/nouveau` avec des données invalides | | |
-| `POST /prets/nouveau` avec des données valides (code de redirection) | | |
+| `POST /prets/nouveau` avec des données invalides | 200, formulaire avec les erreurs | oui |
+| `POST /prets/nouveau` avec des données valides (code de redirection) | 303 vers la fiche de l'équipement (302 en séance 4) | oui |
 | `GET /prets/3/retour` (route déclarée en POST seulement) | | |
-| `php tests/modeles.php` | | |
-
+| `php tests/modeles.php` | 17 réussies sur 17 | oui |
 ---
 
 ## 4. Expérience de la partie 5 : lire le code de Flight
@@ -108,7 +107,14 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** : sans :[0-9]+, /equipements/abc appelle le contrôleur et affiche « Équipement introuvable ». Avec, Flight répond 404 lui-même.
 - **Apprentissage (une phrase, avec vos mots)** : la contrainte bloque une mauvaise adresse avant le contrôleur
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+### Échange n° 3
+- **Partie / niveau** : partie 3 / niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : pas d'essai seul, je ne connaissais pas Flight::render
+- **Prompt envoyé** : « Dans afficher(), à quoi sert 'contenu' dans Flight::render($gabarit, $donnees, 'contenu') ? »
+- **Réponse retenue (résumé)** : le HTML de la vue est gardé dans la variable $contenu, puis layout.php l'affiche
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : sans 'contenu', la liste s'affiche sans menu ni style. Avec, la page est complète.
+- **Apprentissage (une phrase, avec vos mots)** : on rend d'abord la vue, puis la mise en page autour
 
 ---
 
@@ -120,6 +126,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 |---|---|---|---|
 | Uncaught Error: Class "App\Core\Database" not found in tests/modeles.php:26 | Composer ne connaissait pas le dossier app/ | section psr-4 ajoutée, puis composer dump-autoload | déclarer l'espace de noms dans composer.json |
 | App\Controllers\EquipementController::detail(): Argument #1 ($id) must be of type int, string given | Flight envoie les paramètres d'URL sous forme de chaînes | string $id, puis (int) $id | toujours déclarer string pour un paramètre d'URL |
+| Class "App\Controllers\Flight" not found | use Flight; enlevé exprès pour un test : PHP cherche Flight dans l'espace de noms App\Controllers | use Flight; remis | ajouter use pour chaque classe qui vient d'ailleurs |
 
 ---
 

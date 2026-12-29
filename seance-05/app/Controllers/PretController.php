@@ -1,11 +1,11 @@
 <?php
 namespace App\Controllers;
 
-use App\Core\Controller;
 use App\Models\Equipement;
 use App\Models\Pret;
+use Flight;
 
-class PretController extends Controller
+class PretController
 {
     private const CHAMPS = ['emprunteur', 'email', 'equipement', 'date_sortie', 'date_retour', 'remarques'];
 
@@ -13,9 +13,9 @@ class PretController extends Controller
     public function formulaire(): void
     {
         $valeurs = array_fill_keys(self::CHAMPS, '');
-        $valeurs['equipement'] = $this->requete->get('equipement');
+        $valeurs['equipement'] = trim((string) (Flight::request()->query->equipement ?? ''));
 
-        $this->afficher($valeurs, []);
+        $this->afficherFormulaire($valeurs, []);
     }
 
     // POST /prets/nouveau : vérifie la saisie et enregistre le prêt
@@ -23,44 +23,46 @@ class PretController extends Controller
     {
         $valeurs = [];
         foreach (self::CHAMPS as $champ) {
-            $valeurs[$champ] = $this->requete->post($champ);
+            $valeurs[$champ] = trim((string) (Flight::request()->data->$champ ?? ''));
         }
 
         $erreurs = Pret::valider($valeurs);
         if (count($erreurs) > 0) {
-            $this->afficher($valeurs, $erreurs);
+            $this->afficherFormulaire($valeurs, $erreurs);
             return;
         }
 
         Pret::enregistrer($valeurs);
         confirmer('Prêt enregistré');
-        $this->rediriger('/equipements/' . (int) $valeurs['equipement']);
+        Flight::redirect(url('/equipements/' . (int) $valeurs['equipement']));
     }
 
-    // POST /prets/{id}/retour : enregistre le retour d'un prêt
-    public function retour(int $id): void
+    // POST /prets/@id/retour : enregistre le retour d'un prêt
+    public function retour(string $id): void
     {
+        $id = (int) $id;
+
         $pret = Pret::trouver($id);
         if (!$pret) {
-            $this->erreur(404, 'Prêt introuvable.');
+            erreur(404, 'Prêt introuvable.');
         }
 
         if (Pret::rendre($id)) {
             confirmer('Retour enregistré');
         }
-        $this->rediriger('/equipements/' . $pret['equipement_id']);
+        Flight::redirect(url('/equipements/' . $pret['equipement_id']));
     }
 
     // GET /prets/retards : les prêts en retard
     public function retards(): void
     {
-        $this->vue('retards', ['prets' => Pret::enRetard()], 'Prêts en retard');
+        afficher('retards', ['prets' => Pret::enRetard()], 'Prêts en retard');
     }
 
     // Seuls les équipements disponibles sont proposés
-    private function afficher(array $valeurs, array $erreurs): void
+    private function afficherFormulaire(array $valeurs, array $erreurs): void
     {
-        $this->vue('formulaire', [
+        afficher('formulaire', [
             'valeurs'     => $valeurs,
             'erreurs'     => $erreurs,
             'equipements' => Equipement::disponibles(),
