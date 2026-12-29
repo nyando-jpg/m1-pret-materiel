@@ -5,10 +5,10 @@
 | **Numéro ETU** | 3204 |
 | **Nom et prénom** | Ratovonjoely Ny Ando Irintsoa |
 | **Date** | 28/12/2026 |
-| **Durée réelle** | 21:55|
+| **Durée réelle** | 3:15|
 | **Dépôt public** | https://github.com/nyando-jpg/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** | 3:15|
+| **Dernier commit** | 21:55|
 | **Système et version de PHP** | Windows 11, PHP 8.6.1 |
 
 ---
