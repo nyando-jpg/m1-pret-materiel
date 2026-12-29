@@ -4,12 +4,12 @@
 |---|---|
 | **Numéro ETU** | 3204 |
 | **Nom et prénom** | Ratovonjoely Ny Ando Irintsoa |
-| **Date** | 28/12/2026 |
+| **Date** | 29/12/2026 |
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/nyando-jpg/m1-pret-materiel |
-| **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
+| **Chemin de ce journal** | `journal/seance-05/journal-seance-05.md` |
 | **Dernier commit** | |
-| **Système et version de PHP** | Windows 11, PHP 8.6.1 |
+| **Système et version de PHP** | Windows 11, PHP 8.6.1 , composer 2.11.4 |
 
 ---
 
@@ -36,7 +36,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 14:35| 1 |Flight installé avec Composer, autoload.php maison remplacé par celui de Composer |la classe App\Core\Database n'est pas trouvée |section autoload ajoutée dans composer.json, puis composer dump-autoload  |
-| | 2 | | | |
+| 15:30 | 2 | point d'entrée et 3 routes écrits avec Flight, 2 contrôleurs sans héritage | erreur 500 quand la méthode detail déclare int $id | string $id remis, puis conversion avec (int) dans le contrôleur |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -50,7 +50,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
-> Réponse :
+> Réponse : c'est Flight qui crée l'objet contrôleur. Dans la route, je donne seulement le nom de la classe et de la méthode. Avec int $id, on a une erreur 500 : « App\Controllers\EquipementController::detail(): Argument #1 ($id) must be of type int, string given ». Une valeur de l'URL est toujours une chaîne, et Flight utilise strict_types=1, donc PHP ne la convertit pas en nombre. Il faut déclarer string $id et convertir avec (int).
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
@@ -66,10 +66,10 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/2` | | |
-| `GET /equipements/abc` | | |
-| `GET /equipements/999` | | |
+| `GET /` | 200, tableau de bord | oui |
+| `GET /equipements/2` | 200, fiche de l'équipement | oui |
+| `GET /equipements/abc` | 404, page de Flight | oui |
+| `GET /equipements/999` | 404, « Équipement introuvable » | oui |
 | `POST /prets/nouveau` avec des données invalides | | |
 | `POST /prets/nouveau` avec des données valides (code de redirection) | | |
 | `GET /prets/3/retour` (route déclarée en POST seulement) | | |
@@ -89,6 +89,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
 
+### Échange n° 1
 - **Partie / niveau** : partie 1 / niveau 1
 - **Essai seul avant le prompt (durée, résultat)** : pas d'essai seul, je ne connaissais pas PSR-4
 - **Prompt envoyé** : « Dans composer.json, à quoi sert "App\\": "app/" ? »
@@ -99,13 +100,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 2 / niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : pas d'essai seul, je ne connaissais pas la syntaxe de Flight
+- **Prompt envoyé** : « Dans routes.php, à quoi sert :[0-9]+ dans @id:[0-9]+ ? »
+- **Réponse retenue (résumé)** : le paramètre id doit contenir seulement des chiffres, sinon la route ne correspond pas
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : sans :[0-9]+, /equipements/abc appelle le contrôleur et affiche « Équipement introuvable ». Avec, Flight répond 404 lui-même.
+- **Apprentissage (une phrase, avec vos mots)** : la contrainte bloque une mauvaise adresse avant le contrôleur
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -118,6 +119,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
 | Uncaught Error: Class "App\Core\Database" not found in tests/modeles.php:26 | Composer ne connaissait pas le dossier app/ | section psr-4 ajoutée, puis composer dump-autoload | déclarer l'espace de noms dans composer.json |
+| App\Controllers\EquipementController::detail(): Argument #1 ($id) must be of type int, string given | Flight envoie les paramètres d'URL sous forme de chaînes | string $id, puis (int) $id | toujours déclarer string pour un paramètre d'URL |
 
 ---
 

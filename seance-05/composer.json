@@ -1,11 +1,5 @@
 {
     "name": "etu/pret-materiel",
-    "authors": [
-        {
-            "name": "First Last",
-            "email": "nyandoratovonjoely@gmail.com"
-        }
-    ],
     "require": {
         "flightphp/core": "^3.19"
     },

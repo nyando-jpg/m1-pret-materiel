@@ -35,3 +35,30 @@ function lire_confirmation(): ?string
     unset($_SESSION['confirmation']);
     return $texte;
 }
+
+// Chemin demandé, sans les paramètres : /equipements?q=cam donne /equipements
+function chemin(): string
+{
+    $chemin = parse_url(Flight::request()->url, PHP_URL_PATH) ?: '/';
+    return $chemin === '/' ? '/' : rtrim($chemin, '/');
+}
+
+// Rend la vue dans la variable $contenu, puis l'insère dans la mise en page
+function afficher(string $gabarit, array $donnees, string $titre): void
+{
+    Flight::render($gabarit, $donnees, 'contenu');
+    Flight::render('layout', [
+        'titre'        => $titre,
+        'chemin'       => chemin(),
+        'confirmation' => lire_confirmation(),
+    ]);
+}
+
+// Fixe le code HTTP, affiche la page d'erreur et arrête tout
+function erreur(int $code, string $message): never
+{
+    Flight::response()->status($code);
+    afficher('erreur', ['code' => $code, 'message' => $message], "Erreur $code");
+    Flight::response()->send();
+    exit;
+}
