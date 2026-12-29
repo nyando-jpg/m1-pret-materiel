@@ -40,8 +40,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 15:50 | 3 | routes des prêts et PretController migrés vers Flight, Router, Request et Controller supprimés | la classe App\Controllers\Flight n'est pas trouvée pendant un test | use Flight; remis en haut de PretController.php |
 | 16:15 | 4 | tableau de comparaison rempli, lignes comptées avec git diff | flight.debug était resté dans public/index.php après un test | ligne supprimée |
 | 17:35| 5 | code source de Flight lu (Route.php, Router.php, Engine.php), réponses HTTP testées par l'IA | la page 405 de Flight est en anglais et sans notre mise en page | Flight::map('methodNotFound') ajouté dans config/routes.php |
-| | 6 | | | |
-
+| 18:00 | 6 | défi A : ApiController et 2 routes JSON | sans return après l'erreur 404, le code devient 200 et « false » s'ajoute au JSON (test fait par l'IA) | return ajouté après Flight::json() |
 ### Questions posées par le TP
 
 **Partie 1 : que contient `composer.lock` et pourquoi le versionne-t-on ? Quelle différence entre `composer install` et `composer update` ?**
@@ -146,6 +145,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** : j'ai lu la ligne 156 de Route.php. Le test a été fait par l'IA.
 - **Apprentissage (une phrase, avec vos mots)** : Flight utilise des expressions régulières, comme mon routeur de la séance 4
 
+### Échange n° 6
+
+- **Partie / niveau** : partie 6 / niveau 3
+- **Essai seul avant le prompt (durée, résultat)** : pas d'essai seul, je ne connaissais pas Flight::json
+- **Prompt envoyé** : « Dans ApiController.php, à quoi sert return après Flight::json(..., 404) ? »
+- **Réponse retenue (résumé)** : Flight::json envoie la réponse mais n'arrête pas la méthode. Sans return, le deuxième Flight::json s'exécute aussi.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : test fait par l'IA. Sans return, le code est 200 et « false » s'ajoute. Avec, le code est 404 et le JSON est correct.
+- **Apprentissage (une phrase, avec vos mots)** : envoyer une réponse n'arrête pas la fonction, il faut return
+
 ---
 
 ## 6. Erreurs et corrections
@@ -158,16 +167,17 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 | App\Controllers\EquipementController::detail(): Argument #1 ($id) must be of type int, string given | Flight envoie les paramètres d'URL sous forme de chaînes | string $id, puis (int) $id | toujours déclarer string pour un paramètre d'URL |
 | Class "App\Controllers\Flight" not found | use Flight; enlevé exprès pour un test : PHP cherche Flight dans l'espace de noms App\Controllers | use Flight; remis | ajouter use pour chaque classe qui vient d'ailleurs |
 | Method Not Allowed. Allowed Methods are: POST, OPTIONS | adresse ouverte en GET, mais la route existe seulement en POST | page d'erreur ajoutée avec Flight::map('methodNotFound') | tester aussi les mauvaises méthodes |
+| {"erreur":"\u00c9quipement introuvable."}false | pas de return après Flight::json() (test fait par l'IA) | return ajouté | mettre return après une réponse d'erreur |
 
 
 ---
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-05/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : A, API JSON
+- **Démarche suivie** : l'IA a écrit un contrôleur ApiController avec deux méthodes, liste et detail. Il utilise le modèle Equipement sans le changer, et Flight::json à la place des vues. Un contrôleur séparé évite de mélanger le HTML et le JSON.
+- **Résultat** (captures dans `journal/seance-05/captures/`) : /api/equipements renvoie les 4 équipements (capture defi-a-json.png). /api/equipements/999 renvoie 404 avec un message en JSON.
+- **Limites constatées** : /api/equipements/abc renvoie notre page 404 en HTML, pas en JSON. L'API est ouverte à tous, sans connexion.
 
 ---
 

@@ -1,5 +1,6 @@
 <?php
 use App\Controllers\AccueilController;
+use App\Controllers\ApiController;
 use App\Controllers\EquipementController;
 use App\Controllers\PretController;
 
@@ -10,6 +11,10 @@ Flight::route('GET /prets/nouveau', [PretController::class, 'formulaire']);
 Flight::route('POST /prets/nouveau', [PretController::class, 'enregistrer']);
 Flight::route('GET /prets/retards', [PretController::class, 'retards']);
 Flight::route('POST /prets/@id:[0-9]+/retour', [PretController::class, 'retour']);
+
+// API JSON (défi A)
+Flight::route('GET /api/equipements', [ApiController::class, 'liste']);
+Flight::route('GET /api/equipements/@id:[0-9]+', [ApiController::class, 'detail']);
 
 // Aucune route ne correspond : notre page d'erreur remplace celle de Flight
 Flight::map('notFound', function (): void {
