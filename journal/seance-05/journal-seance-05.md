@@ -39,7 +39,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 15:30 | 2 | point d'entrée et 3 routes écrits avec Flight, 2 contrôleurs sans héritage | erreur 500 quand la méthode detail déclare int $id | string $id remis, puis conversion avec (int) dans le contrôleur |
 | 15:50 | 3 | routes des prêts et PretController migrés vers Flight, Router, Request et Controller supprimés | la classe App\Controllers\Flight n'est pas trouvée pendant un test | use Flight; remis en haut de PretController.php |
 | 16:15 | 4 | tableau de comparaison rempli, lignes comptées avec git diff | flight.debug était resté dans public/index.php après un test | ligne supprimée |
-| | 5 | | | |
+| 17:35| 5 | code source de Flight lu (Route.php, Router.php, Engine.php), réponses HTTP testées par l'IA | la page 405 de Flight est en anglais et sans notre mise en page | Flight::map('methodNotFound') ajouté dans config/routes.php |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -52,23 +52,24 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 > Réponse : c'est Flight qui crée l'objet contrôleur. Dans la route, je donne seulement le nom de la classe et de la méthode. Avec int $id, on a une erreur 500 : « App\Controllers\EquipementController::detail(): Argument #1 ($id) must be of type int, string given ». Une valeur de l'URL est toujours une chaîne, et Flight utilise strict_types=1, donc PHP ne la convertit pas en nombre. Il faut déclarer string $id et convertir avec (int).
 
-> Réponse : c'est Flight qui crée l'objet contrôleur. (...)
-
-| Fonction | Séance 4 (code écrit par vous) | ...
+| Fonction | Séance 4 (code écrit par vous) | Séance 5 (Flight) | Lignes de code supprimées (estimation) |
 |---|---|---|---|
-| ... |
+| Lecture de la méthode et du chemin | methode() et chemin() dans Request.php | Flight::request()->method et ->url | 5 (chemin() est gardé dans helpers.php) |
+| Correspondance des routes | boucle avec preg_match dans Router.php | Flight::route() et Flight::start() | 25 |
+| Paramètres d'URL | (\d+) et array_map('intval') | @id:[0-9]+, puis (int) dans le contrôleur | 2 |
+| Lecture de GET et POST | get() et post() dans Request.php | Flight::request()->query et ->data | 15 |
+| Rendu des vues | vue() avec ob_start() et extract() | Flight::render() dans afficher() | 5 |
+| Réponses 404 et 405 | à la fin de Router.php, avec erreur() | notFound pour 404, automatique pour 405 | 5 |
+| Redirection | rediriger() avec header() et exit | Flight::redirect() | 5 |
 | Chargement des classes | autoload.php | Composer (PSR-4), pas Flight | 14 |
 
-**Partie 4 : quelle conclusion tirez-vous du tableau (...) ?**
-
-> Réponse : Flight prend en charge les routes (...)
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
 > Réponse : Flight prend en charge les routes, la lecture de la requête, le rendu des vues, les réponses 404 et 405 et la redirection. Il me reste les modèles, la validation, les gabarits HTML et les règles de gestion, comme la limite de 14 jours. Le dossier app/ a environ 100 lignes de moins.
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
-> Réponse :
+> Réponse : Flight redirige avec le code 303, mon routeur utilisait 302. Pour une mauvaise méthode, les deux répondent 405, mais Flight affiche un texte en anglais et envoie un en-tête Allow. Flight accepte aussi /EQUIPEMENTS en majuscules, alors que mon routeur répondait 404. La documentation explique comment utiliser Flight. Le code source montre ce qu'il fait vraiment, par exemple les valeurs par défaut.
 
 ---
 
@@ -82,15 +83,15 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | `GET /equipements/999` | 404, « Équipement introuvable » | oui |
 | `POST /prets/nouveau` avec des données invalides | 200, formulaire avec les erreurs | oui |
 | `POST /prets/nouveau` avec des données valides (code de redirection) | 303 vers la fiche de l'équipement (302 en séance 4) | oui |
-| `GET /prets/3/retour` (route déclarée en POST seulement) | | |
+| `GET /prets/3/retour` (route déclarée en POST seulement) | 405, « Méthode non autorisée pour cette adresse. » (testé par l'IA) | oui |
 | `php tests/modeles.php` | 17 réussies sur 17 | oui |
 ---
 
 ## 4. Expérience de la partie 5 : lire le code de Flight
 
-- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** :
-- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** :
-- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** :
+- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** : vendor/flightphp/core/flight/net/Route.php, ligne 156 (méthode matchUrl). Le résultat est (?P<id>[0-9]+).
+- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** : 405. Router.php ligne 286 voit que l'adresse existe mais pas la méthode, puis Engine.php envoie 405 (ligne 917).
+- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** : 303 (Engine.php ligne 928), contre 302 en séance 4. Avec 303, le navigateur ouvre la nouvelle page en GET.
 
 ---
 
@@ -134,6 +135,17 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** : aucune
 - **Vérification effectuée (documentation, test, relecture du code)** : sans l'option, rien ne s'affiche. Avec, je vois 60 lignes ajoutées et 158 supprimées.
 - **Apprentissage (une phrase, avec vos mots)** : une commande qui n'affiche rien ne veut pas dire qu'il n'y a pas de différence
+
+### Échange n° 5
+
+- **Partie / niveau** : partie 5 / niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : pas d'essai seul, je ne connaissais pas ?P<id>
+- **Prompt envoyé** : « Dans Route.php, à quoi sert ?P<id> dans (?P<id>[0-9]+) ? »
+- **Réponse retenue (résumé)** : il donne le nom id à la partie trouvée dans l'adresse
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : j'ai lu la ligne 156 de Route.php. Le test a été fait par l'IA.
+- **Apprentissage (une phrase, avec vos mots)** : Flight utilise des expressions régulières, comme mon routeur de la séance 4
+
 ---
 
 ## 6. Erreurs et corrections
@@ -145,6 +157,8 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 | Uncaught Error: Class "App\Core\Database" not found in tests/modeles.php:26 | Composer ne connaissait pas le dossier app/ | section psr-4 ajoutée, puis composer dump-autoload | déclarer l'espace de noms dans composer.json |
 | App\Controllers\EquipementController::detail(): Argument #1 ($id) must be of type int, string given | Flight envoie les paramètres d'URL sous forme de chaînes | string $id, puis (int) $id | toujours déclarer string pour un paramètre d'URL |
 | Class "App\Controllers\Flight" not found | use Flight; enlevé exprès pour un test : PHP cherche Flight dans l'espace de noms App\Controllers | use Flight; remis | ajouter use pour chaque classe qui vient d'ailleurs |
+| Method Not Allowed. Allowed Methods are: POST, OPTIONS | adresse ouverte en GET, mais la route existe seulement en POST | page d'erreur ajoutée avec Flight::map('methodNotFound') | tester aussi les mauvaises méthodes |
+
 
 ---
 

@@ -15,3 +15,8 @@ Flight::route('POST /prets/@id:[0-9]+/retour', [PretController::class, 'retour']
 Flight::map('notFound', function (): void {
     erreur(404, 'Page introuvable.');
 });
+
+// L'adresse existe, mais pas avec cette méthode : même page qu'à la séance 4
+Flight::map('methodNotFound', function (): void {
+    erreur(405, 'Méthode non autorisée pour cette adresse.');
+});
