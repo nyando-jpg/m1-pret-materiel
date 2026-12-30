@@ -37,7 +37,7 @@ docker run hello-world : « Hello from Docker! This message shows that your inst
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 12:00 | 1 | premiers conteneurs lancés, tests de l'application lancés dans un conteneur PHP 8.3 | sans le dossier vendor, les tests s'arrêtent : vendor/autoload.php introuvable (test fait par l'IA) | composer install lancé dans le conteneur composer:2 avant les tests |
-| | 2 | | | |
+| 12:40 | 2 | Dockerfile complété, .dockerignore créé, image pret-materiel construite et lancée sur le port 8080 | dans le conteneur, la page 404 s'affiche mais avec le code 200 (test fait par l'IA) | http_response_code($code) ajouté dans erreur(), dans app/helpers.php |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -59,9 +59,28 @@ docker run hello-world : « Hello from Docker! This message shows that your inst
 
 > Réponse : --rm supprime le conteneur dès qu'il s'arrête. -v relie un dossier de mon ordinateur à un dossier du conteneur : ici, mon projet est visible dans /app. Le conteneur a son propre PHP (8.3), isolé de celui de mon ordinateur (8.2.12). Les deux ne se mélangent pas, et le code fonctionne avec les deux versions.
 
+| Ligne de docker/apache.conf | Explication |
+|---|---|
+| Directory /var/www/html/public | les règles s'appliquent au dossier public |
+| AllowOverride None | Apache ne lit pas les fichiers .htaccess |
+| Require all granted | tout le monde peut accéder au dossier |
+| FallbackResource /index.php | si le fichier demandé n'existe pas, index.php répond |
+| /Directory | fin des règles |
+
+| Ligne de docker/entrypoint.sh | Explication |
+|---|---|
+| #!/bin/sh | le script est lancé avec sh |
+| set -e | le script s'arrête à la première erreur |
+| cd /var/www/html | va dans le dossier de l'application |
+| if [ ! -f "${DB_FILE:-data/pret.sqlite}" ]; then | si le fichier de la base n'existe pas |
+| echo "Première exécution : création de la base" | écrit un message dans les logs |
+| runuser -u www-data -- php init.php | crée la base avec l'utilisateur d'Apache, pour qu'il puisse y écrire |
+| fi | fin de la condition |
+| exec "$@" | lance la commande de CMD (Apache) à la place du script |
+
 **Partie 2 : pourquoi copier `composer.json` et `composer.lock` avant le reste du code ? Que se passe-t-il à la deuxième construction sans modification ? Pourquoi Apache sert-il `public/` et pas la racine du projet ?**
 
-> Réponse :
+> Réponse : les dépendances changent rarement. Si je copie d'abord composer.json et composer.lock, Docker garde la couche de composer install quand je modifie seulement le code. À la deuxième construction sans modification, toutes les couches viennent du cache (CACHED) et c'est presque immédiat. Apache sert public/ pour que les visiteurs ne puissent pas ouvrir le code, la configuration ou la base.
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
@@ -116,13 +135,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : partie 2 / niveau 1
+- **Essai seul avant le prompt (durée, résultat)** :  pas d'essai seul, je ne connaissais pas cette syntaxe
+- **Prompt envoyé** : « Dans entrypoint.sh, à quoi sert :- dans ${DB_FILE:-data/pret.sqlite} ? »
+- **Réponse retenue (résumé)** : si la variable DB_FILE est vide ou absente, le script utilise data/pret.sqlite
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : test fait par l'IA : sans DB_FILE, le premier démarrage affiche « Première exécution : création de la base »
+- **Apprentissage (une phrase, avec vos mots)** :  on peut donner une valeur par défaut à une variable d'environnement
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -135,8 +154,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
 | Failed opening required '/app/tests/../vendor/autoload.php' in /app/tests/modeles.php:5 (test fait par l'IA) | le dossier vendor n'est pas copié dans seance-06 | composer install lancé dans le conteneur composer:2 | installer les dépendances avant de lancer le projet |
-Vous avez envoyé
-
+| exec /usr/local/bin/entrypoint.sh: no such file or directory (test fait par l'IA) | fins de ligne Windows (CRLF) dans entrypoint.sh | fichier enregistré avec des fins de ligne LF | garder LF pour les scripts .sh |
 
 ---
 

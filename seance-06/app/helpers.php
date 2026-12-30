@@ -57,6 +57,7 @@ function afficher(string $gabarit, array $donnees, string $titre): void
 // Fixe le code HTTP, affiche la page d'erreur et arrête tout
 function erreur(int $code, string $message): never
 {
+    http_response_code($code);
     Flight::response()->status($code);
     afficher('erreur', ['code' => $code, 'message' => $message], "Erreur $code");
     Flight::response()->send();
