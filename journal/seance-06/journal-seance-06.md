@@ -200,15 +200,15 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
+- **Une notion maintenant claire** : la difference entre image , conteneur et volume
 - **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : dockerfile ligne 4
+- **Part du travail assistée par l'IA** (estimation en %) : 65
 - **Trois différences imaginées entre SQLite et un serveur de base de données (pour la séance 7)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 7** :
+  1. sqlite est un simple fichier, un serveur est un programme qui doit tourner
+  2. sqlite n a pqs de mot de passe
+  3. un serveur gere mieux plusierus persnonnes qui ecrivent en meme temps
+- **Question à poser en début de séance 7** : 
 
 ### Niveau perçu après la séance
 
