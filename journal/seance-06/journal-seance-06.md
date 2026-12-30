@@ -26,15 +26,17 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Configurer une application par variables d'environnement | ☐ | ✅ | ☐ | ☐ |
 
 Notez le résultat de `docker --version` et de `docker run hello-world`, ou le message d'erreur exact en cas d'échec.
+
 docker --version : Docker version 27.5.1, build 9f9e405
 docker run hello-world : « Hello from Docker! This message shows that your installation appears to be working correctly. »
+
 ---
 
 ## 2. Journal des étapes
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 12:00 | 1 | premiers conteneurs lancés, tests de l'application lancés dans un conteneur PHP 8.3 | sans le dossier vendor, les tests s'arrêtent : vendor/autoload.php introuvable (test fait par l'IA) | composer install lancé dans le conteneur composer:2 avant les tests |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -43,9 +45,19 @@ docker run hello-world : « Hello from Docker! This message shows that your inst
 
 ### Questions posées par le TP
 
+| Commande | Sortie | Interprétation |
+|---|---|---|
+| docker run --rm hello-world | Hello from Docker! | Docker fonctionne : il crée un conteneur, affiche le message, puis supprime le conteneur |
+| docker run --rm php:8.3-cli php -v | PHP 8.3 | la version de PHP est celle de l'image, pas celle de mon ordinateur (8.2.12) |
+| docker run --rm php:8.3-cli php -m | liste des extensions, avec pdo_sqlite | l'image contient déjà l'extension utile pour SQLite |
+| docker images | voir captures/partie-1-commandes.png | les images téléchargées restent sur mon ordinateur |
+| docker ps -a | voir captures/partie-1-commandes.png | les conteneurs lancés avec --rm ne sont plus dans la liste |
+| composer:2 install | flightphp/core installé | Composer tourne dans le conteneur et écrit vendor dans mon dossier |
+| php tests/modeles.php dans le conteneur | 17 réussies sur 17 | l'application marche aussi avec PHP 8.3 |
+
 **Partie 1 : que signifie l'option `--rm` ? Que fait l'option `-v` ? Pourquoi la version de PHP du conteneur peut-elle différer de celle de votre machine sans que cela pose problème ?**
 
-> Réponse :
+> Réponse : --rm supprime le conteneur dès qu'il s'arrête. -v relie un dossier de mon ordinateur à un dossier du conteneur : ici, mon projet est visible dans /app. Le conteneur a son propre PHP (8.3), isolé de celui de mon ordinateur (8.2.12). Les deux ne se mélangent pas, et le code fonctionne avec les deux versions.
 
 **Partie 2 : pourquoi copier `composer.json` et `composer.lock` avant le reste du code ? Que se passe-t-il à la deuxième construction sans modification ? Pourquoi Apache sert-il `public/` et pas la racine du projet ?**
 
@@ -94,13 +106,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
+- **Partie / niveau** : partie 1 / niveau 1
+- **Essai seul avant le prompt (durée, résultat)** :pas d'essai seul, je ne connaissais pas l'option -v
+- **Prompt envoyé** :« Dans docker run --rm -v "${PWD}:/app" -w /app, à quoi sert -v "${PWD}:/app" ? »
+- **Réponse retenue (résumé)** :le conteneur ne voit pas mes fichiers. -v lui donne accès à mon dossier, sous le nom /app
+- **Réponse rejetée ou modifiée, avec la raison** :test fait par l'IA : sans -v, PHP affiche « Could not open input file: tests/modeles.php ». Avec -v, les 17 tests passent.
 - **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Apprentissage (une phrase, avec vos mots)** : un conteneur est isolé, il faut lui donner mes fichiers
 
 ### Échange n° 2
 
@@ -122,7 +134,9 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Failed opening required '/app/tests/../vendor/autoload.php' in /app/tests/modeles.php:5 (test fait par l'IA) | le dossier vendor n'est pas copié dans seance-06 | composer install lancé dans le conteneur composer:2 | installer les dépendances avant de lancer le projet |
+Vous avez envoyé
+
 
 ---
 
