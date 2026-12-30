@@ -40,7 +40,7 @@ docker run hello-world : « Hello from Docker! This message shows that your inst
 | 12:40 | 2 | Dockerfile complété, .dockerignore créé, image pret-materiel construite et lancée sur le port 8080 | dans le conteneur, la page 404 s'affiche mais avec le code 200 | http_response_code($code) ajouté dans erreur(), dans app/helpers.php |
 | 13:00 | 3 | docker-compose.yml écrit, config.php lit DB_FILE dans l'environnement | sans valeur par défaut, l'application ne trouve plus la base hors de Docker (test fait par l'IA) | ?: ajouté après getenv('DB_FILE'), avec le chemin de la séance 5 |
 | 13:30 | 4 | expérience A : prêt créé avec le volume, après down -v, puis sans volume | si on commente seulement le volume en bas du fichier, Compose refuse de démarrer (test fait par l'IA) | commenter les 4 lignes, puis les rétablir |
-| | 5 | | | |
+| 14:00 | 5 | expérience B : image construite plusieurs fois, couches et taille observées | docker history -t pret-materiel affiche une erreur | commande lancée sans -t : docker history pret-materiel |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -92,7 +92,7 @@ docker run hello-world : « Hello from Docker! This message shows that your inst
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
-> Réponse :
+> Réponse : à chaque modification de code, la couche COPY . . change, donc toutes les couches suivantes sont recalculées. composer install serait relancé à chaque fois, même si les dépendances n'ont pas changé. Chez moi, cette étape prend 6,5 secondes et demande une connexion internet.
 
 ---
 
@@ -112,9 +112,9 @@ docker run hello-world : « Hello from Docker! This message shows that your inst
 ## 4. Expériences A et B (parties 4 et 5)
 
 - **Expérience A : résultat avec volume, avec `down -v`, sans volume** : résultat avec volume, avec down -v, sans volume** : avec volume, le prêt est toujours là après down. Avec down -v, le prêt a disparu et les logs affichent « Première exécution : création de la base ». Sans volume, le prêt disparaît aussi après un simple down.
-- **Expérience B : durée de la 2e construction sans modification** :
-- **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :
-- **Expérience B : taille de l'image et couche la plus lourde** :
+- **Expérience B : durée de la 2e construction sans modification** : 1,0 seconde, toutes les couches viennent du cache (CACHED). La toute première construction avait pris 144,6 secondes.
+- **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** : couches recalculées après modification d'une vue, puis de composer.json** : après une vue, les étapes 10 à 13 (COPY . . et les suivantes), composer install reste en cache (test fait par l'IA). Après composer.json, les étapes 8 à 13, donc composer install est relancé (10,6 secondes au total).
+- **Expérience B : taille de l'image et couche la plus lourde** : 546 Mo. La couche la plus lourde fait 347 Mo, c'est un apt-get de l'image php:8.3-apache. Dans mon Dockerfile, la plus lourde est l'installation de git et unzip (38,1 Mo).
 
 ---
 
@@ -154,6 +154,9 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 |---|---|---|---|
 | Failed opening required '/app/tests/../vendor/autoload.php' in /app/tests/modeles.php:5 (test fait par l'IA) | le dossier vendor n'est pas copié dans seance-06 | composer install lancé dans le conteneur composer:2 | installer les dépendances avant de lancer le projet |
 | exec /usr/local/bin/entrypoint.sh: no such file or directory (test fait par l'IA) | fins de ligne Windows (CRLF) dans entrypoint.sh | fichier enregistré avec des fins de ligne LF | garder LF pour les scripts .sh |
+| SQLSTATE[HY000]: General error: 1 no such table: equipements in app/Models/Equipement.php:20 (test fait par l'IA) | DB_FILE absente de l'environnement, donc SQLite ouvre une base vide | valeur par défaut ajoutée avec ?: dans config/config.php | toujours donner une valeur par défaut |
+| service "web" refers to undefined volume donnees: invalid compose project (test fait par l'IA) | volume utilisé dans le service web, mais pas déclaré en bas de docker-compose.yml | bloc volumes remis en bas du fichier | déclarer chaque volume nommé |
+| unknown shorthand flag: 't' in -t | -t existe pour docker build, pas pour docker history | docker history pret-materiel | regarder docker history --help |
 
 ---
 
