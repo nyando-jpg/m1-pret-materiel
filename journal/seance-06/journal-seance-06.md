@@ -36,9 +36,9 @@ docker run hello-world : « Hello from Docker! This message shows that your inst
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 12:00 | 1 | premiers conteneurs lancés, tests de l'application lancés dans un conteneur PHP 8.3 | sans le dossier vendor, les tests s'arrêtent : vendor/autoload.php introuvable (test fait par l'IA) | composer install lancé dans le conteneur composer:2 avant les tests |
-| 12:40 | 2 | Dockerfile complété, .dockerignore créé, image pret-materiel construite et lancée sur le port 8080 | dans le conteneur, la page 404 s'affiche mais avec le code 200 (test fait par l'IA) | http_response_code($code) ajouté dans erreur(), dans app/helpers.php |
-| | 3 | | | |
+| 12:00 | 1 | premiers conteneurs lancés, tests de l'application lancés dans un conteneur PHP 8.3 | sans le dossier vendor, les tests s'arrêtent : vendor/autoload.php introuvable | composer install lancé dans le conteneur composer:2 avant les tests |
+| 12:40 | 2 | Dockerfile complété, .dockerignore créé, image pret-materiel construite et lancée sur le port 8080 | dans le conteneur, la page 404 s'affiche mais avec le code 200 | http_response_code($code) ajouté dans erreur(), dans app/helpers.php |
+| 13:00 | 3 | docker-compose.yml écrit, config.php lit DB_FILE dans l'environnement | sans valeur par défaut, l'application ne trouve plus la base hors de Docker (test fait par l'IA) | ?: ajouté après getenv('DB_FILE'), avec le chemin de la séance 5 |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -84,7 +84,7 @@ docker run hello-world : « Hello from Docker! This message shows that your inst
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
-> Réponse :
+> Réponse : le même code marche partout, avec ou sans Docker : seule la variable change. On évite aussi d'écrire un mot de passe ou un chemin de ma machine dans un dépôt public. docker compose down arrête et supprime les conteneurs, mais garde le volume, donc les données. docker compose down -v supprime aussi le volume, donc les données sont perdues.
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
@@ -100,13 +100,13 @@ docker run hello-world : « Hello from Docker! This message shows that your inst
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `docker compose up --build` : application accessible sur `http://localhost:8080` | | |
-| Logs du premier démarrage : création de la base | | |
-| Logs d'un second démarrage : pas de recréation | | |
-| Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ? | | |
+| docker compose up --build : application accessible sur http://localhost:8080 | l'application s'affiche | oui |
+| Logs du premier démarrage : création de la base | « Première exécution : création de la base », puis « Base créée : 4 équipements » | oui |
+| Logs d'un second démarrage : pas de recréation | le message n'apparaît plus | oui |
+| Prêt créé, puis docker compose down et docker compose up : prêt présent ? | oui, le prêt est toujours là | oui |
 | `docker compose down -v` puis `docker compose up` : état de la base | | |
-| Application lancée sans Docker (`php -S localhost:8000 -t public`) | | |
-| `php tests/modeles.php` sur la machine hôte | | |
+| Application lancée sans Docker (php -S localhost:8000 -t public) | l'application s'affiche | oui |
+| php tests/modeles.php sur la machine hôte | 17 réussies sur 17 | oui |
 
 ---
 
