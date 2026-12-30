@@ -5,10 +5,10 @@
 | **Numéro ETU** | 3204 |
 | **Nom et prénom** |  Ratovonjoely Ny Ando Irintsoa|
 | **Date** | 30/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** |4:30 |
 | **Dépôt public** | https://github.com/nyando-jpg/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-06/journal-seance-06.md` |
-| **Dernier commit** | |
+| **Dernier commit** |14:40 |
 | **Système et version de Docker** | Windows, docker 27.5.1 |
 
 ---
@@ -174,27 +174,27 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Différence entre une image et un conteneur**
 
-> 
+> L'image est le modèle, en lecture seule. Le conteneur est une image en train de tourner.
 
 **2. Rôle d'un volume et exemple de donnée à y placer**
 
-> 
+> Un volume garde les données quand le conteneur est supprimé. Exemple : la base SQLite.
 
 **3. Pourquoi l'ordre des instructions d'un `Dockerfile` influence-t-il la durée de construction ?**
 
-> 
+> Quand une couche change, les suivantes sont recalculées. On met donc en premier ce qui change rarement.
 
 **4. Pourquoi lire la configuration dans les variables d'environnement ?**
 
-> 
+> Le même code marche partout, et on n'écrit ni mot de passe ni chemin dans le dépôt.
 
 **5. À quoi sert un fichier `.dockerignore` ?**
 
-> 
+> Il évite de copier des fichiers inutiles dans l'image, comme .git, vendor ou la base.
 
 **6. Un avantage et une limite de Docker pour un projet d'étudiant**
 
-> 
+> Avantage : l'application marche pareil sur tous les ordinateurs. Limite : c'est lourd et il faut installer Docker.
 
 ---
 
@@ -214,20 +214,20 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lancer et arrêter un conteneur | ☐ | ☐ | ☐ | ☐ |
-| Lire un `Dockerfile` | ☐ | ☐ | ☐ | ☐ |
-| Écrire un fichier Docker Compose | ☐ | ☐ | ☐ | ☐ |
-| Utiliser un volume pour conserver des données | ☐ | ☐ | ☐ | ☐ |
-| Configurer une application par variables d'environnement | ☐ | ☐ | ☐ | ☐ |
+| Lancer et arrêter un conteneur | ☐ | ☐ | ✅ | ☐ |
+| Lire un `Dockerfile` | ☐ | ☐ | ✅ | ☐ |
+| Écrire un fichier Docker Compose | ☐ | ☐ | ✅ | ☐ |
+| Utiliser un volume pour conserver des données | ☐ | ☐ | ✅ | ☐ |
+| Configurer une application par variables d'environnement | ☐ | ☐ | ✅ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `docker compose up --build` démarre l'application sur `http://localhost:8080`
-- [ ] Données conservées après `docker compose down`, supprimées par `docker compose down -v`
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-06/` du dépôt public
-- [ ] Captures dans `journal/seance-06/captures/`
-- [ ] Sources placées dans `seance-06/`, commits poussés
-- [ ] Tag `seance-06` créé et poussé
+- [ ✅] `docker compose up --build` démarre l'application sur `http://localhost:8080`
+- [ ✅] Données conservées après `docker compose down`, supprimées par `docker compose down -v`
+- [ ✅] Numéro ETU renseigné en tête de journal
+- [ ✅] Journal placé dans `journal/seance-06/` du dépôt public
+- [ ✅] Captures dans `journal/seance-06/captures/`
+- [ ✅] Sources placées dans `seance-06/`, commits poussés
+- [ ✅] Tag `seance-06` créé et poussé
