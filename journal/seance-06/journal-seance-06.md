@@ -39,7 +39,7 @@ docker run hello-world : « Hello from Docker! This message shows that your inst
 | 12:00 | 1 | premiers conteneurs lancés, tests de l'application lancés dans un conteneur PHP 8.3 | sans le dossier vendor, les tests s'arrêtent : vendor/autoload.php introuvable | composer install lancé dans le conteneur composer:2 avant les tests |
 | 12:40 | 2 | Dockerfile complété, .dockerignore créé, image pret-materiel construite et lancée sur le port 8080 | dans le conteneur, la page 404 s'affiche mais avec le code 200 | http_response_code($code) ajouté dans erreur(), dans app/helpers.php |
 | 13:00 | 3 | docker-compose.yml écrit, config.php lit DB_FILE dans l'environnement | sans valeur par défaut, l'application ne trouve plus la base hors de Docker (test fait par l'IA) | ?: ajouté après getenv('DB_FILE'), avec le chemin de la séance 5 |
-| | 4 | | | |
+| 13:30 | 4 | expérience A : prêt créé avec le volume, après down -v, puis sans volume | si on commente seulement le volume en bas du fichier, Compose refuse de démarrer (test fait par l'IA) | commenter les 4 lignes, puis les rétablir |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -88,7 +88,7 @@ docker run hello-world : « Hello from Docker! This message shows that your inst
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
-> Réponse :
+> Réponse : docker volume inspect affiche /var/lib/docker/volumes/seance-06_donnees/_data. Sous Windows, ce dossier est dans la machine Linux de Docker Desktop, pas directement dans mes dossiers. La base SQLite (data/pret.sqlite) mérite un volume, car elle contient les prêts et les équipements. Le code n'en a pas besoin : il est déjà dans l'image.
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
@@ -104,15 +104,14 @@ docker run hello-world : « Hello from Docker! This message shows that your inst
 | Logs du premier démarrage : création de la base | « Première exécution : création de la base », puis « Base créée : 4 équipements » | oui |
 | Logs d'un second démarrage : pas de recréation | le message n'apparaît plus | oui |
 | Prêt créé, puis docker compose down et docker compose up : prêt présent ? | oui, le prêt est toujours là | oui |
-| `docker compose down -v` puis `docker compose up` : état de la base | | |
-| Application lancée sans Docker (php -S localhost:8000 -t public) | l'application s'affiche | oui |
+| docker compose down -v puis docker compose up : état de la base | base recréée avec les 4 équipements du départ, le prêt a disparu | oui || Application lancée sans Docker (php -S localhost:8000 -t public) | l'application s'affiche | oui |
 | php tests/modeles.php sur la machine hôte | 17 réussies sur 17 | oui |
 
 ---
 
 ## 4. Expériences A et B (parties 4 et 5)
 
-- **Expérience A : résultat avec volume, avec `down -v`, sans volume** :
+- **Expérience A : résultat avec volume, avec `down -v`, sans volume** : résultat avec volume, avec down -v, sans volume** : avec volume, le prêt est toujours là après down. Avec down -v, le prêt a disparu et les logs affichent « Première exécution : création de la base ». Sans volume, le prêt disparaît aussi après un simple down.
 - **Expérience B : durée de la 2e construction sans modification** :
 - **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :
 - **Expérience B : taille de l'image et couche la plus lourde** :
