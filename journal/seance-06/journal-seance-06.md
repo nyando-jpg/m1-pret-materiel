@@ -41,7 +41,7 @@ docker run hello-world : « Hello from Docker! This message shows that your inst
 | 13:00 | 3 | docker-compose.yml écrit, config.php lit DB_FILE dans l'environnement | sans valeur par défaut, l'application ne trouve plus la base hors de Docker (test fait par l'IA) | ?: ajouté après getenv('DB_FILE'), avec le chemin de la séance 5 |
 | 13:30 | 4 | expérience A : prêt créé avec le volume, après down -v, puis sans volume | si on commente seulement le volume en bas du fichier, Compose refuse de démarrer (test fait par l'IA) | commenter les 4 lignes, puis les rétablir |
 | 14:00 | 5 | expérience B : image construite plusieurs fois, couches et taille observées | docker history -t pret-materiel affiche une erreur | commande lancée sans -t : docker history pret-materiel |
-| | 6 | | | |
+| ton heure | 6 | défi B : healthcheck ajouté dans docker-compose.yml | sans l'option -f, curl ne signale pas une page en erreur 500 (test fait par l'IA) | curl -f utilisé dans le healthcheck |
 
 ### Questions posées par le TP
 
@@ -157,15 +157,16 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 | SQLSTATE[HY000]: General error: 1 no such table: equipements in app/Models/Equipement.php:20 (test fait par l'IA) | DB_FILE absente de l'environnement, donc SQLite ouvre une base vide | valeur par défaut ajoutée avec ?: dans config/config.php | toujours donner une valeur par défaut |
 | service "web" refers to undefined volume donnees: invalid compose project (test fait par l'IA) | volume utilisé dans le service web, mais pas déclaré en bas de docker-compose.yml | bloc volumes remis en bas du fichier | déclarer chaque volume nommé |
 | unknown shorthand flag: 't' in -t | -t existe pour docker build, pas pour docker history | docker history pret-materiel | regarder docker history --help |
+| curl: (22) The requested URL returned error: 500 (test fait par l'IA) | base retirée du conteneur exprès pour tester le healthcheck | base remise en place | regarder l'état avec docker compose ps |
 
 ---
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-06/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : B, contrôle de santé
+- **Démarche suivie** : j'ai ajouté un bloc healthcheck au service web, avec l'aide de l'IA. curl est déjà dans l'image, donc je n'ai rien installé. interval : un test toutes les 10 secondes. timeout : 3 secondes maximum pour répondre. retries : 3 échecs avant unhealthy. start_period : 5 secondes pour laisser Apache démarrer.
+- **Résultat** (captures dans `journal/seance-06/captures/`) :  docker compose ps affiche healthy (defi-b-healthcheck.png). Sans la base, la page répond 500 et l'état devient unhealthy.
+- **Limites constatées** : Docker affiche unhealthy mais ne relance pas le conteneur tout seul. Seule la page d'accueil est testée, pas les autres pages.
 
 ---
 
