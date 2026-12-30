@@ -41,7 +41,7 @@ docker run hello-world : « Hello from Docker! This message shows that your inst
 | 13:00 | 3 | docker-compose.yml écrit, config.php lit DB_FILE dans l'environnement | sans valeur par défaut, l'application ne trouve plus la base hors de Docker (test fait par l'IA) | ?: ajouté après getenv('DB_FILE'), avec le chemin de la séance 5 |
 | 13:30 | 4 | expérience A : prêt créé avec le volume, après down -v, puis sans volume | si on commente seulement le volume en bas du fichier, Compose refuse de démarrer (test fait par l'IA) | commenter les 4 lignes, puis les rétablir |
 | 14:00 | 5 | expérience B : image construite plusieurs fois, couches et taille observées | docker history -t pret-materiel affiche une erreur | commande lancée sans -t : docker history pret-materiel |
-| ton heure | 6 | défi B : healthcheck ajouté dans docker-compose.yml | sans l'option -f, curl ne signale pas une page en erreur 500 (test fait par l'IA) | curl -f utilisé dans le healthcheck |
+| 14:35 | 6 | défi B : healthcheck ajouté dans docker-compose.yml | sans l'option -f, curl ne signale pas une page en erreur 500 (test fait par l'IA) | curl -f utilisé dans le healthcheck |
 
 ### Questions posées par le TP
 
